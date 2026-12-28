@@ -9,7 +9,7 @@ use serde_json::Value;
 use super::error::ApiError;
 use super::protocol::{error_message, read_message_event};
 use super::sse::{ServerSentEvent, SseStream};
-use crate::domain::types::{ApiErrorKind, MessageStreamEvent};
+use crate::domain::types::{ApiErrorKind, ContentBlockDelta, MessageStreamEvent, OutputBlockStart};
 
 pub const FILES_BETA: &str = "files-api-2025-04-14";
 
@@ -361,6 +361,48 @@ pub async fn stream_message(
     } else {
         on_message(StreamMessage::Failed(ApiError::interrupted()));
     }
+}
+
+/// Generates a session title by streaming a lightweight Messages request and
+/// concatenating its returned text blocks.
+pub async fn generate_title(
+    origin: &str,
+    api_key: &str,
+    body: Value,
+    cancel: &CancelToken,
+) -> Result<String, ApiError> {
+    let mut text = String::new();
+    let mut terminal_error: Option<ApiError> = None;
+    let mut cancelled = false;
+    stream_message(origin, api_key, body, cancel, |message| match message {
+        StreamMessage::Event(MessageStreamEvent::ContentBlockStart {
+            block: OutputBlockStart::Text { text: chunk, .. },
+            ..
+        }) => {
+            text.push_str(&chunk);
+        }
+        StreamMessage::Event(MessageStreamEvent::ContentBlockDelta {
+            delta: ContentBlockDelta::TextDelta(chunk),
+            ..
+        }) => {
+            text.push_str(&chunk);
+        }
+        StreamMessage::Event(_) | StreamMessage::Done => {}
+        StreamMessage::Cancelled => {
+            cancelled = true;
+        }
+        StreamMessage::Failed(error) => {
+            terminal_error = Some(error);
+        }
+    })
+    .await;
+    if cancelled || cancel.is_cancelled() {
+        return Err(ApiError::interrupted());
+    }
+    if let Some(error) = terminal_error {
+        return Err(error);
+    }
+    Ok(text)
 }
 
 #[cfg(test)]
@@ -1027,5 +1069,48 @@ mod tests {
         })
         .await
         .expect("both waiters wake on cancel");
+    }
+
+    #[tokio::test]
+    async fn generates_title_from_streamed_text_blocks() {
+        let (origin, received) = serve_once(sse_response(&[
+            r#"{"type":"message_start","message":{"id":"m1","model":"deepseek-flash"}}"#,
+            r#"{"type":"content_block_start","index":0,"content_block":{"type":"text","text":"Rust "}}"#,
+            r#"{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"Sorting Guide"}}"#,
+            r#"{"type":"message_stop"}"#,
+        ]));
+        let cancel = CancelToken::new();
+        let title = generate_title(
+            &origin,
+            "sk-title",
+            json!({ "model": "deepseek-flash", "messages": [] }),
+            &cancel,
+        )
+        .await
+        .expect("generated title");
+        assert_eq!(title, "Rust Sorting Guide");
+        let request = received.recv_timeout(Duration::from_secs(5)).unwrap();
+        assert!(request_head(&request).starts_with("POST /anthropic/v1/messages HTTP/1.1\r\n"));
+    }
+
+    #[tokio::test]
+    async fn generate_title_propagates_http_error_and_cancellation() {
+        let (origin, _) = serve_once(http_response(
+            "500 Internal Server Error",
+            &[("Content-Type", "application/json")],
+            br#"{"error":{"message":"boom"}}"#,
+        ));
+        let err = generate_title(&origin, "sk-title", json!({}), &CancelToken::new())
+            .await
+            .unwrap_err();
+        assert_eq!(err.kind, ApiErrorKind::Http);
+        assert_eq!(err.status, Some(500));
+
+        let cancelled = CancelToken::new();
+        cancelled.cancel();
+        let err = generate_title(&origin, "sk-title", json!({}), &cancelled)
+            .await
+            .unwrap_err();
+        assert_eq!(err.kind, ApiErrorKind::Interrupted);
     }
 }

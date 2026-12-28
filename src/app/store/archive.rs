@@ -158,6 +158,7 @@ impl AppStore {
             for id in &running {
                 self.stop_reply(id);
             }
+            self.cancel_all_auto_renames();
             let bytes_for_parse = bytes.clone();
             let parsed = blocking(move || parse_archive(&bytes_for_parse)).await;
             let parsed = match parsed {
@@ -363,6 +364,7 @@ impl AppStore {
             self.search_panel.set(SearchPanelState::default());
         });
         self.clear_history_search();
+        self.cancel_all_auto_renames();
         self.cancels.with(|cancels| cancels.clear());
         self.title_requests.with(|requests| requests.clear());
         self.selections.with(|selections| selections.clear());

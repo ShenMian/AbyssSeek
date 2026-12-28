@@ -458,6 +458,15 @@ session.item.menu.pin.option:
 session.item.menu.rename.option:
   zh-CN: "重命名"
   en-US: "Rename"
+session.item.menu.auto_rename.option:
+  zh-CN: "自动重命名"
+  en-US: "Auto rename"
+session.auto_rename.loading:
+  zh-CN: "正在生成标题..."
+  en-US: "Generating title..."
+session.auto_rename.failed:
+  zh-CN: "自动重命名失败，请稍后再试"
+  en-US: "Auto rename failed. Please try again."
 session.item.menu.unpin.option:
   zh-CN: "取消置顶"
   en-US: "Unpin"

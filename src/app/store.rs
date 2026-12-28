@@ -35,6 +35,7 @@ mod history_search;
 mod replies;
 mod speech;
 mod stream;
+mod title;
 
 pub use files::{accepted_extensions, draft_error_text, format_bytes, upload_purpose};
 
@@ -235,6 +236,7 @@ pub struct AppStore {
     pub preview_failed: Signal<HashSet<String>>,
     pub preview: Signal<Option<MarkdownPreview>>,
     pub rename_target: Signal<Option<(String, String)>>,
+    pub auto_renaming: Signal<HashSet<String>>,
     pub delete_target: Signal<Option<String>>,
     pub editing: Signal<Option<EditState>>,
     pub search_panel: Signal<SearchPanelState>,
@@ -252,6 +254,7 @@ pub struct AppStore {
     cache_order: Stored<Vec<String>>,
     upload_gate: Stored<Arc<tokio::sync::Semaphore>>,
     cancels: Stored<HashMap<String, CancelToken>>,
+    auto_rename_cancels: Stored<HashMap<String, CancelToken>>,
     title_requests: Stored<HashSet<String>>,
     draft_save_generation: Stored<HashMap<String, u64>>,
     history_search_generation: Stored<u64>,
@@ -323,6 +326,7 @@ impl AppStore {
             preview_failed: signal(HashSet::new()),
             preview: signal(None),
             rename_target: signal(None),
+            auto_renaming: signal(HashSet::new()),
             delete_target: signal(None),
             editing: signal(None),
             search_panel: signal(SearchPanelState::default()),
@@ -340,6 +344,7 @@ impl AppStore {
             cache_order: stored(Vec::new()),
             upload_gate: stored(Arc::new(tokio::sync::Semaphore::new(MAX_CONCURRENT_UPLOADS))),
             cancels: stored(HashMap::new()),
+            auto_rename_cancels: stored(HashMap::new()),
             title_requests: stored(HashSet::new()),
             draft_save_generation: stored(HashMap::new()),
             history_search_generation: stored(0),
@@ -602,6 +607,7 @@ impl AppStore {
     }
 
     pub fn open_rename(self, id: String, current_title: String) {
+        self.cancel_auto_rename(&id);
         self.rename_original.replace(current_title.clone());
         self.rename_target.set(Some((id, current_title)));
     }
@@ -654,6 +660,7 @@ impl AppStore {
         self.stop_read_aloud();
         self.cancel_voice_input();
         self.stop_reply(&id);
+        self.cancel_auto_rename(&id);
         self.spawn_task(async move {
             let storage = store.storage.get();
             let delete_id = id.clone();
@@ -678,6 +685,7 @@ impl AppStore {
     }
 
     fn finalize_deleted_session(self, id: String) {
+        self.cancel_auto_rename(&id);
         let draft = self.take_draft(&id);
         let draft_ids: Vec<String> = draft.attachments.iter().map(|a| a.id.clone()).collect();
         let mut file_ids = draft_ids.clone();
@@ -1281,6 +1289,7 @@ impl AppStore {
         if self.importing_history.with(|busy| *busy) {
             return;
         }
+        self.cancel_auto_rename(&id);
         self.title_requests.with(|requests| {
             requests.remove(&id);
         });

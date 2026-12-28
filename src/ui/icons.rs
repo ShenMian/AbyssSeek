@@ -37,6 +37,7 @@ pub enum IconName {
     RefreshOutline16,
     SendOutline16,
     SettingsOutline16,
+    SparklesOutline16,
     StopFill16,
     ThinkOutline14,
     TrashOutline16,
@@ -140,6 +141,9 @@ impl IconName {
             Self::SendOutline16 => include_str!("../../assets/icons/icon_send_outline_16.svg"),
             Self::SettingsOutline16 => {
                 include_str!("../../assets/icons/icon_settings_outline_16.svg")
+            }
+            Self::SparklesOutline16 => {
+                include_str!("../../assets/icons/icon_sparkles_outline_16.svg")
             }
             Self::StopFill16 => include_str!("../../assets/icons/icon_stop_fill_16.svg"),
             Self::ThinkOutline14 => include_str!("../../assets/icons/icon_think_outline_14.svg"),

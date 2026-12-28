@@ -469,6 +469,10 @@ fn session_row(store: AppStore, at: Position, rows: Memo<Vec<SidebarRow>>) -> im
                 .is_some_and(|(target_id, _)| *target_id == id)
         })
     });
+    let auto_renaming = computed(move || {
+        let id = id.get();
+        store.is_auto_renaming(&id)
+    });
     view()
         .flex_col()
         .w_full()
@@ -554,7 +558,19 @@ fn session_row(store: AppStore, at: Position, rows: Memo<Vec<SidebarRow>>) -> im
                                 .number_of_lines(1),
                             ),
                     )
-                    .child(when(move || show_action.get(), move || {
+                    .child(when(move || auto_renaming.get(), move || {
+                        view()
+                            .size(px(28.0))
+                            .items_center()
+                            .justify_center()
+                            .flex_shrink_0()
+                            .label(nsh_core::t!(
+                                "session.auto_rename.loading",
+                                locale = store.locale().as_str()
+                            ))
+                            .child(ui::spinner_small())
+                    }).otherwise(move || {
+                        when(move || show_action.get(), move || {
                         menu()
                             .open(move || Some(menu_open.get()))
                             .on_open_change(move |e: &MenuEvent| {
@@ -619,6 +635,16 @@ fn session_row(store: AppStore, at: Position, rows: Memo<Vec<SidebarRow>>) -> im
                             })
                             .child({
                                 let id = id;
+                                ui::menu_action(IconName::SparklesOutline16, nsh_core::t!("session.item.menu.auto_rename.option", locale = store.locale().as_str()), false, move || {
+                                    menu_open.set(false);
+                                    let session_id = id.get_untracked();
+                                    if !session_id.is_empty() {
+                                        store.auto_rename_session(session_id);
+                                    }
+                                })
+                            })
+                            .child({
+                                let id = id;
                                 ui::menu_action(IconName::CopyOutline16, nsh_core::t!("session.item.menu.clone.option", locale = store.locale().as_str()), false, move || {
                                     menu_open.set(false);
                                     let session_id = id.get_untracked();
@@ -635,6 +661,7 @@ fn session_row(store: AppStore, at: Position, rows: Memo<Vec<SidebarRow>>) -> im
                                     }
                                 })
                             })
+                    })
                     }))
             }),
         )

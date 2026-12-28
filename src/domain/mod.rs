@@ -9,5 +9,6 @@ pub mod tree_nav;
 pub mod search;
 pub mod session_groups;
 pub mod settings;
+pub mod title;
 pub mod types;
 pub mod view;
