@@ -17,6 +17,10 @@ On first launch, open Settings from the sidebar (or press Send without a key) to
 - [Data storage](docs/STORAGE.md)
 - [Design notes](docs/DESIGN.md)
 
+## AI Disclosure
+
+This project is developed entirely with LLM assistance, and no human code review has been performed.
+
 ## License
 
 Licensed under either of
