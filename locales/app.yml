@@ -1,0 +1,2231 @@
+_version: 2
+attach.short:
+  zh-CN: "附件"
+  en-US: "Attach"
+add.attachment:
+  zh-CN: "添加附件"
+  en-US: "Add attachment"
+api.key.edit:
+  zh-CN: "修改 API Key"
+  en-US: "Edit API Key"
+api.key.invalid:
+  zh-CN: "API Key 无效，请检查后重试"
+  en-US: "Invalid API Key. Please check it and try again."
+api.key.invalid.retry:
+  zh-CN: "API Key 无效，请更换后重试"
+  en-US: "Invalid API Key. Please change it and try again."
+api.key.placeholder:
+  zh-CN: "请输入 API Key"
+  en-US: "Enter API Key"
+api.key.required:
+  zh-CN: "请先输入并验证 API Key"
+  en-US: "Enter and verify an API Key first"
+api.key.saved:
+  zh-CN: "API Key 已验证并保存"
+  en-US: "API Key verified and saved."
+api.key.verification.failed:
+  zh-CN: "校验失败：%{message}"
+  en-US: "Verification failed: %{message}"
+api.key.verifying:
+  zh-CN: "正在验证..."
+  en-US: "Verifying..."
+api.origin:
+  zh-CN: "API 地址"
+  en-US: "API origin"
+api.origin.invalid:
+  zh-CN: "请输入合法的 HTTP 或 HTTPS 地址（仅 origin，不含路径）"
+  en-US: "Enter a valid HTTP or HTTPS origin without a path"
+api.origin.placeholder:
+  zh-CN: "https://api.deepseek.com"
+  en-US: "https://api.deepseek.com"
+api.origin.reset:
+  zh-CN: "恢复默认"
+  en-US: "Reset to default"
+api.origin.save:
+  zh-CN: "保存地址"
+  en-US: "Save origin"
+api.origin.saved:
+  zh-CN: "API 地址已更新，请重新输入并校验 API Key"
+  en-US: "API origin updated. Enter and verify your API Key again."
+app.name:
+  zh-CN: "AbyssSeek"
+  en-US: "AbyssSeek"
+attach.failed:
+  zh-CN: "添加文件失败"
+  en-US: "Couldn't add the files"
+avatar.menu.settings.dialog.theme.item.label:
+  zh-CN: "主题"
+  en-US: "Theme"
+avatar.menu.settings.dialog.theme.select.dark.option:
+  zh-CN: "深色"
+  en-US: "Dark"
+avatar.menu.settings.dialog.theme.select.light.option:
+  zh-CN: "浅色"
+  en-US: "Light"
+avatar.menu.settings.dialog.theme.select.system.option:
+  zh-CN: "跟随系统"
+  en-US: "System"
+backup.incomplete:
+  zh-CN: "文件内容不完整，无法导入"
+  en-US: "The file is incomplete and cannot be imported."
+backup.invalid.branches:
+  zh-CN: "文件中的消息分支已损坏，无法导入"
+  en-US: "The message branches in this file are corrupted and cannot be imported."
+backup.invalid.files:
+  zh-CN: "文件中的附件数据已损坏，无法导入"
+  en-US: "The attachment data in this file is corrupted and cannot be imported."
+backup.invalid.json:
+  zh-CN: "文件不是有效的 JSON"
+  en-US: "The file is not valid JSON."
+backup.invalid.version:
+  zh-CN: "文件版本无效，无法导入"
+  en-US: "The file version is invalid and cannot be imported."
+backup.newer.version:
+  zh-CN: "文件版本过新，请升级后再导入"
+  en-US: "This file uses a newer version. Please update the app before importing."
+backup.unrecognized:
+  zh-CN: "无法识别该文件，请选择 DeepSeek 导出的历史对话 ZIP 文件"
+  en-US: "File not recognized. Please choose a DeepSeek chat history ZIP."
+cancel:
+  zh-CN: "取消"
+  en-US: "Cancel"
+change.api.key:
+  zh-CN: "更换 API Key"
+  en-US: "Change API Key"
+chat.input.placeholder.chat:
+  zh-CN: "请输入消息"
+  en-US: "Enter a message"
+chat.input.stop.button.tooltip:
+  zh-CN: "停止生成"
+  en-US: "Stop"
+close:
+  zh-CN: "关闭"
+  en-US: "Close"
+close.settings:
+  zh-CN: "关闭设置"
+  en-US: "Close settings"
+collapse.siderbar.button:
+  zh-CN: "收起边栏"
+  en-US: "Close sidebar"
+common.network.error.toast:
+  zh-CN: "网络异常，请检查你的网络状况"
+  en-US: "Network Error. Please check your network status."
+completion.server.busy.toast:
+  zh-CN: "服务器繁忙，请稍后再试"
+  en-US: "Server busy, please try again later."
+confirm:
+  zh-CN: "确定"
+  en-US: "Confirm"
+continue.generating:
+  zh-CN: "继续生成"
+  en-US: "Continue"
+copied:
+  zh-CN: "已复制"
+  en-US: "Copied"
+copy:
+  zh-CN: "复制"
+  en-US: "Copy"
+copy.failed:
+  zh-CN: "复制失败，请长按或选中文本后复制"
+  en-US: "Copy failed. Please long-press or select the text to copy."
+deactivated.search.tooltip:
+  zh-CN: "按需搜索网页"
+  en-US: "Search the web when necessary"
+deactivated.think.tooltip:
+  zh-CN: "先思考后回答，解决推理问题"
+  en-US: "Think before responding to solve reasoning problems"
+deep.search.searching:
+  zh-CN: "正在搜索"
+  en-US: "Searching the web"
+delete:
+  zh-CN: "删除"
+  en-US: "Delete"
+delete.all.sessions:
+  zh-CN: "删除所有对话"
+  en-US: "Delete all chats"
+delete.all.sessions.modal.description:
+  zh-CN: "本地保存的附件及未发送的草稿也将被删除。"
+  en-US: "Locally saved attachments and unsent drafts will also be deleted."
+delete.all.sessions.modal.title:
+  zh-CN: "删除后，所有对话都将被清空且无法找回"
+  en-US: "Once deleted, all chats will be cleared and cannot be recovered."
+delete.session.modal.content.title:
+  zh-CN: "永久删除对话"
+  en-US: "Delete chat?"
+delete.session.with.files.description:
+  zh-CN: "删除后，该对话及其中上传的文件将不可恢复。确认删除吗？"
+  en-US: "This chat and its uploaded files will be permanently deleted and cannot be recovered. Delete this chat?"
+drag.file.desc:
+  zh-CN: "最多 %{count} 个，每个 %{size}MB"
+  en-US: "Up to %{count} files, %{size} MB each"
+drag.file.title:
+  zh-CN: "松开鼠标上传文件"
+  en-US: "Drop files to upload"
+drag.file.to.upload:
+  zh-CN: "文件拖动到此处即可上传"
+  en-US: "Drop files here to upload"
+edit:
+  zh-CN: "编辑"
+  en-US: "Edit"
+edit.message:
+  zh-CN: "编辑消息"
+  en-US: "Edit message"
+expand.siderbar.button:
+  zh-CN: "打开边栏"
+  en-US: "Open sidebar"
+export:
+  zh-CN: "导出"
+  en-US: "Export"
+export.all.label:
+  zh-CN: "导出所有历史对话"
+  en-US: "Export all chats"
+group.title.tool.open:
+  zh-CN: "正在浏览网页"
+  en-US: "Browsing the web"
+history.delete.failed:
+  zh-CN: "删除失败，请重试"
+  en-US: "Failed to delete chats. Please try again."
+history.deleted:
+  zh-CN: "删除成功"
+  en-US: "Successfully deleted."
+history.deleting:
+  zh-CN: "删除中..."
+  en-US: "Deleting..."
+history.export.description:
+  zh-CN: "包含所有历史对话及本地图片原件；其他附件仅保留文件信息，不包含 API Key。"
+  en-US: "Includes all chat history and locally stored images. Other attachments retain file details only. Your API Key is not included."
+history.export.failed:
+  zh-CN: "导出失败：%{message}"
+  en-US: "Export failed: %{message}"
+history.exporting:
+  zh-CN: "正在导出..."
+  en-US: "Exporting..."
+history.import:
+  zh-CN: "导入历史对话"
+  en-US: "Import chat history"
+history.import.confirm:
+  zh-CN: "确认导入"
+  en-US: "Import"
+history.import.confirm.description:
+  zh-CN: "上传的历史对话会覆盖当前所有对话记录，是否确认导入？"
+  en-US: "The uploaded chat history will replace all your current chats. Import anyway?"
+history.import.confirm.title:
+  zh-CN: "确认导入历史对话？"
+  en-US: "Import chat history?"
+history.import.description:
+  zh-CN: "导入历史对话会覆盖全部本地对话和附件，支持 DeepSeek 导出的 ZIP 文件。"
+  en-US: "Importing chat history replaces all local chats and attachments. Supports ZIP files exported from DeepSeek."
+history.import.failed:
+  zh-CN: "文件导入失败，可能是文件格式错误或使用了旧版的对话导出 ZIP 文件，请前往 DeepSeek 重新导出历史对话文件后再次导入。"
+  en-US: "File import failed. The file format may be invalid, or the ZIP file may use an older chat export format. Please export your chat history from DeepSeek again and retry the import."
+history.import.progress:
+  zh-CN: "正在导入 %{processed} / %{total}"
+  en-US: "Importing %{processed} / %{total}"
+history.imported:
+  zh-CN: "已导入 %{count} 个对话"
+  en-US: "Imported %{count} chats"
+history.imported.one:
+  zh-CN: "已导入 1 个对话"
+  en-US: "Imported 1 chat"
+image.searching:
+  zh-CN: "图像搜索中..."
+  en-US: "Searching by image..."
+import:
+  zh-CN: "导入"
+  en-US: "Import"
+insufficient.balance:
+  zh-CN: "账户余额不足"
+  en-US: "Insufficient account balance"
+latest.reminder.language:
+  zh-CN: "中文"
+  en-US: "English"
+mermaid.code:
+  zh-CN: "代码"
+  en-US: "Code"
+mermaid.diagram:
+  zh-CN: "图表"
+  en-US: "Diagram"
+mermaid.empty:
+  zh-CN: "图表为空"
+  en-US: "This diagram is empty."
+mermaid.loading:
+  zh-CN: "图表生成中..."
+  en-US: "Rendering diagram..."
+mermaid.render.fail:
+  zh-CN: "渲染失败"
+  en-US: "Mermaid rendering failed."
+mermaid.switch.label:
+  zh-CN: "Mermaid 图表与代码切换"
+  en-US: "Toggle between Mermaid diagram and code"
+message.continue:
+  zh-CN: "继续生成"
+  en-US: "Continue"
+message.copy:
+  zh-CN: "复制"
+  en-US: "Copy"
+message.edited:
+  zh-CN: "已编辑"
+  en-US: "Edited"
+message.empty:
+  zh-CN: "没有返回内容"
+  en-US: "No content was returned"
+message.interrupted:
+  zh-CN: "回答中断，请检查网络后重试"
+  en-US: "The reply was interrupted. Check your connection and try again."
+message.list.scrollbar:
+  zh-CN: "消息列表滚动条"
+  en-US: "Message list scrollbar"
+message.read:
+  zh-CN: "朗读"
+  en-US: "Read aloud"
+message.regenerate:
+  zh-CN: "重新生成"
+  en-US: "Regenerate"
+message.search.no.result:
+  zh-CN: "未搜索到相关内容"
+  en-US: "No relevant results found"
+message.search.result:
+  zh-CN: "已阅读 1 个网页"
+  en-US: "Read 1 web page"
+message.search.results:
+  zh-CN: "已阅读 %{count} 个网页"
+  en-US: "Read %{count} web pages"
+message.search.summaries:
+  zh-CN: "%{count} 个网页"
+  en-US: "%{count} web pages"
+message.search.summary:
+  zh-CN: "1 个网页"
+  en-US: "1 web page"
+message.searching:
+  zh-CN: "搜索中..."
+  en-US: "Searching..."
+message.stop.read:
+  zh-CN: "停止朗读"
+  en-US: "Stop reading"
+message.stopped:
+  zh-CN: "已停止生成"
+  en-US: "Generation stopped"
+message.think.duration:
+  zh-CN: "已思考（用时 %{count} 秒）"
+  en-US: "Thought for %{count} second"
+message.think.duration.plural:
+  zh-CN: "已思考（用时 %{count} 秒）"
+  en-US: "Thought for %{count} seconds"
+message.think.stopped:
+  zh-CN: "已停止"
+  en-US: "Stopped"
+message.thinking:
+  zh-CN: "正在思考"
+  en-US: "Thinking"
+message.versions:
+  zh-CN: "消息版本"
+  en-US: "Message versions"
+more:
+  zh-CN: "更多"
+  en-US: "More"
+new.chat:
+  zh-CN: "开启新对话"
+  en-US: "New chat"
+new.chat.hint:
+  zh-CN: "按 Enter 发送，Shift+Enter 换行"
+  en-US: "Press Enter to send, Shift+Enter for a new line"
+next.version:
+  zh-CN: "下一个版本"
+  en-US: "Next version"
+previous.version:
+  zh-CN: "上一个版本"
+  en-US: "Previous version"
+rate.limited:
+  zh-CN: "操作过于频繁，请稍后再试"
+  en-US: "Too many requests. Please try again later."
+read.link:
+  zh-CN: "阅读链接"
+  en-US: "Read link"
+reading.link:
+  zh-CN: "正在阅读"
+  en-US: "Reading"
+recording:
+  zh-CN: "录音中"
+  en-US: "Recording"
+regenerate:
+  zh-CN: "重新生成"
+  en-US: "Regenerate"
+remove.attachment:
+  zh-CN: "移除附件"
+  en-US: "Remove attachment"
+reply.insufficient.balance:
+  zh-CN: "账户余额不足，请充值后重试"
+  en-US: "Insufficient account balance. Please top up and try again."
+reply.invalid.api.key:
+  zh-CN: "API Key 无效或已被删除，请更换后重试"
+  en-US: "The API Key is invalid or has been deleted. Please replace it and try again."
+reply.rate.limited:
+  zh-CN: "请求过于频繁，请稍后再试"
+  en-US: "Too many requests. Please try again later."
+reply.refused:
+  zh-CN: "你好，这个问题我暂时无法回答，让我们换个话题再聊聊吧。"
+  en-US: "Sorry, that's beyond my current scope. Let's talk about something else."
+retry:
+  zh-CN: "重试"
+  en-US: "Retry"
+save:
+  zh-CN: "保存"
+  en-US: "Save"
+scroll.nav:
+  zh-CN: "会话提问导航"
+  en-US: "Conversation outline"
+scroll.to.bottom:
+  zh-CN: "回到底部"
+  en-US: "Back to bottom"
+tree.nav:
+  zh-CN: "对话树导航"
+  en-US: "Conversation tree"
+search:
+  zh-CN: "智能搜索"
+  en-US: "Search"
+search.result:
+  zh-CN: "搜索结果"
+  en-US: "Search results"
+search.stopped:
+  zh-CN: "搜索已停止"
+  en-US: "Search stopped"
+history.search.hint:
+  zh-CN: "搜索聊天内容..."
+  en-US: "Search chat content..."
+history.search.clear:
+  zh-CN: "清除搜索"
+  en-US: "Clear search"
+history.search.empty:
+  zh-CN: "未找到相关结果"
+  en-US: "No relevant results"
+history.search.fail:
+  zh-CN: "搜索失败，请检查网络"
+  en-US: "Search failed, please check network"
+history.search.limit:
+  zh-CN: "搜索请求过于频繁，请稍后再试"
+  en-US: "Too many search requests, please try again later"
+history.search.timeout:
+  zh-CN: "搜索超时，请稍后再试"
+  en-US: "Search timed out. Please try again later."
+history.search.retry:
+  zh-CN: "重新加载"
+  en-US: "Reload"
+history.search.load.more:
+  zh-CN: "查找更早的消息"
+  en-US: "Find earlier messages"
+history.search.more.fail:
+  zh-CN: "加载更多结果失败"
+  en-US: "Failed to load more results"
+history.search.long.time:
+  zh-CN: "这可能需要一些时间，请稍候..."
+  en-US: "This may take a while. Please wait..."
+history.search.navigate.fail:
+  zh-CN: "未找到对应消息"
+  en-US: "No matching message found."
+history.search.no.result:
+  zh-CN: "没有找到结果，%{action}"
+  en-US: "No results found, %{action}"
+history.search.loading:
+  zh-CN: "正在搜索..."
+  en-US: "Searching..."
+send:
+  zh-CN: "发送"
+  en-US: "Send"
+session.delete.failed:
+  zh-CN: "删除对话失败，请重试"
+  en-US: "Unable to delete this chat. Please try again."
+session.group.pinned:
+  zh-CN: "置顶"
+  en-US: "Pinned"
+session.history.timeline.label.30.days:
+  zh-CN: "30 天内"
+  en-US: "30 Days"
+session.history.timeline.label.7.days:
+  zh-CN: "7 天内"
+  en-US: "7 Days"
+session.history.timeline.label.today:
+  zh-CN: "今天"
+  en-US: "Today"
+session.history.timeline.label.yesterday:
+  zh-CN: "昨天"
+  en-US: "Yesterday"
+session.item.menu.clone.option:
+  zh-CN: "克隆"
+  en-US: "Clone"
+session.item.menu.pin.option:
+  zh-CN: "置顶"
+  en-US: "Pin"
+session.item.menu.rename.option:
+  zh-CN: "重命名"
+  en-US: "Rename"
+session.item.menu.unpin.option:
+  zh-CN: "取消置顶"
+  en-US: "Unpin"
+session.pin.failed:
+  zh-CN: "置顶操作失败，请重试"
+  en-US: "Unable to update this chat's pin. Please try again."
+session.clone.failed:
+  zh-CN: "克隆对话失败，请重试"
+  en-US: "Unable to clone this chat. Please try again."
+session.list.load.failed:
+  zh-CN: "对话列表加载失败，请重试"
+  en-US: "Unable to load the chat list. Please try again."
+session.list.scrollbar:
+  zh-CN: "会话列表滚动条"
+  en-US: "Session list scrollbar"
+session.load.failed:
+  zh-CN: "对话加载失败，请重试"
+  en-US: "Unable to load this chat. Please try again."
+session.loading:
+  zh-CN: "正在加载对话..."
+  en-US: "Loading chats..."
+session.save.failed:
+  zh-CN: "对话或附件尚未保存到本机，关闭页面可能丢失，请重试"
+  en-US: "Chats or attachments have not been saved locally. Retry before closing this page."
+setting.dialog.aside.data.option.label:
+  zh-CN: "数据管理"
+  en-US: "Data"
+setting.dialog.aside.fonts.option.label:
+  zh-CN: "字体"
+  en-US: "Fonts"
+setting.dialog.aside.general.option.label:
+  zh-CN: "通用设置"
+  en-US: "General"
+settings:
+  zh-CN: "设置"
+  en-US: "Settings"
+settings.api:
+  zh-CN: "API"
+  en-US: "API"
+settings.api.key:
+  zh-CN: "API key"
+  en-US: "API key"
+settings.api.key.description:
+  zh-CN: "API Key 明文保存在本机 SQLite 设置中，并通过 GET /models 校验后保存。"
+  en-US: "The API Key is stored as plain text in local SQLite settings after GET /models verification."
+settings.api.origin:
+  zh-CN: "API origin"
+  en-US: "API origin"
+settings.api.origin.description:
+  zh-CN: "修改地址会清空已保存的 API Key"
+  en-US: "Changing it clears the saved API Key"
+settings.code.font:
+  zh-CN: "代码字体"
+  en-US: "Code font"
+settings.code.font.description:
+  zh-CN: "用于代码块与行内代码，留空使用默认字体"
+  en-US: "Used for code; leave empty for default"
+settings.font.follow.system:
+  zh-CN: "跟随系统"
+  en-US: "Follow system"
+settings.font.size:
+  zh-CN: "字体大小"
+  en-US: "Font size"
+settings.font.size.preview.adjust:
+  zh-CN: "拖动下方滑块即可调整字体大小。"
+  en-US: "You can adjust the font size by dragging the slider below."
+settings.font.size.preview.feedback:
+  zh-CN: "使用过程中如有问题或建议，欢迎向 DeepSeek 团队反馈。"
+  en-US: "If there are any issues or suggestions during use, please provide feedback to the DeepSeek team."
+settings.font.size.preview.user:
+  zh-CN: "预览字体大小"
+  en-US: "Preview font size"
+settings.data:
+  zh-CN: "数据管理"
+  en-US: "Data"
+settings.data.location:
+  zh-CN: "数据位置"
+  en-US: "Data location"
+settings.data.location.description:
+  zh-CN: "对话、附件原件和设置都保存在此目录；备份前请一并复制。"
+  en-US: "Chats, attachment originals, and settings live in this folder; copy it to back up."
+settings.font.invalid:
+  zh-CN: "字体名称无效"
+  en-US: "Invalid font name"
+settings.general:
+  zh-CN: "通用设置"
+  en-US: "General"
+settings.locale.en.us:
+  zh-CN: "English"
+  en-US: "English"
+settings.locale.preference:
+  zh-CN: "语言"
+  en-US: "Language"
+settings.nav.style:
+  zh-CN: "导航栏样式"
+  en-US: "Navigator style"
+settings.nav.style.description:
+  zh-CN: "会话右侧的提问导航"
+  en-US: "Conversation navigator on the right side of a chat"
+settings.nav.style.scroll.rail:
+  zh-CN: "滚动列表"
+  en-US: "Scroll list"
+settings.nav.style.tree:
+  zh-CN: "树状图"
+  en-US: "Tree graph"
+settings.locale.zh.cn:
+  zh-CN: "简体中文"
+  en-US: "简体中文"
+settings.location:
+  zh-CN: "位置信息"
+  en-US: "Location"
+settings.location.city:
+  zh-CN: "请选择市"
+  en-US: "Select city"
+settings.location.province:
+  zh-CN: "请选择省份/地区"
+  en-US: "Select province/region"
+settings.location.region:
+  zh-CN: "请选择国家或地区"
+  en-US: "Select country or region"
+settings.tts.voice:
+  zh-CN: "朗读音色"
+  en-US: "Voice"
+settings.tts.voice.stella:
+  zh-CN: "海星"
+  en-US: "Stella"
+settings.tts.voice.tide:
+  zh-CN: "暗潮"
+  en-US: "Tide"
+settings.ui.font:
+  zh-CN: "界面字体"
+  en-US: "UI font"
+settings.ui.font.description:
+  zh-CN: "留空使用默认字体，逗号分隔回退"
+  en-US: "Leave empty for default; comma-separate fallbacks"
+sources.title:
+  zh-CN: "来源"
+  en-US: "Sources"
+thinking.switch:
+  zh-CN: "思考"
+  en-US: "Think"
+thinking.effort.title:
+  zh-CN: "思考强度"
+  en-US: "Thinking effort"
+thinking.effort.low:
+  zh-CN: "低"
+  en-US: "Low"
+thinking.effort.low.description:
+  zh-CN: "更快，适合简单任务"
+  en-US: "Faster, for simple tasks"
+thinking.effort.high:
+  zh-CN: "高"
+  en-US: "High"
+thinking.effort.high.description:
+  zh-CN: "均衡，适合日常任务"
+  en-US: "Balanced, for everyday tasks"
+thinking.effort.max:
+  zh-CN: "最高"
+  en-US: "Max"
+thinking.effort.max.description:
+  zh-CN: "更深入，适合复杂任务"
+  en-US: "Deeper, for complex tasks"
+thinking.effort.trigger:
+  zh-CN: "思考强度：%{effort}"
+  en-US: "Thinking effort: %{effort}"
+thinking.title:
+  zh-CN: "思考过程"
+  en-US: "Thought process"
+tool.find.fail:
+  zh-CN: "查找失败"
+  en-US: "Find failed"
+tool.find.fail.tooltip:
+  zh-CN: "未查找到相关内容"
+  en-US: "No related content found"
+tool.find.intro:
+  zh-CN: "查找关键词"
+  en-US: "Find keyword"
+tool.open.fail:
+  zh-CN: "浏览页面失败"
+  en-US: "Read failed"
+tool.open.fail.tooltip:
+  zh-CN: "浏览失败"
+  en-US: "Read failed"
+tool.open.one.intro:
+  zh-CN: "浏览 1 个页面"
+  en-US: "Read 1 page"
+tool.open.view.all:
+  zh-CN: "查看全部"
+  en-US: "View All"
+tool.opens.intro:
+  zh-CN: "浏览 %{count} 个页面"
+  en-US: "Read %{count} pages"
+tool.search.1.result:
+  zh-CN: "搜索到 1 个网页"
+  en-US: "Found 1 web page"
+tool.search.fail:
+  zh-CN: "联网搜索暂不可用"
+  en-US: "Search currently unavailable"
+tool.search.intro:
+  zh-CN: "搜索"
+  en-US: "Searching for"
+tool.search.no.result:
+  zh-CN: "未搜索到合适内容"
+  en-US: "No suitable results found"
+tool.search.results:
+  zh-CN: "搜索到 %{count} 个网页"
+  en-US: "Found %{count} web pages"
+top.up:
+  zh-CN: "前往充值"
+  en-US: "Top up"
+transcribing:
+  zh-CN: "正在转写..."
+  en-US: "Transcribing..."
+tts.failed:
+  zh-CN: "朗读失败，请稍后再试"
+  en-US: "Failed to read aloud. Please try again later."
+tts.play:
+  zh-CN: "朗读"
+  en-US: "Read aloud"
+tts.stop:
+  zh-CN: "停止朗读"
+  en-US: "Stop reading"
+tts.unavailable:
+  zh-CN: "这条回答暂时无法朗读"
+  en-US: "This answer cannot be read aloud right now"
+unknown.error:
+  zh-CN: "未知错误"
+  en-US: "Unknown error"
+untitled.chat:
+  zh-CN: "新对话"
+  en-US: "New chat"
+upload.delete.files:
+  zh-CN: "删除文件"
+  en-US: "Delete files"
+upload.file:
+  zh-CN: "上传文件"
+  en-US: "Upload files"
+upload.file.count.limit:
+  zh-CN: "已上传文件数达到上限（%{limit} 个），可 "
+  en-US: "Uploaded file limit reached (%{limit} files). "
+upload.file.status.failed:
+  zh-CN: "上传失败"
+  en-US: "Upload failed"
+upload.file.status.uploading:
+  zh-CN: "上传中..."
+  en-US: "Uploading..."
+upload.max.files:
+  zh-CN: "上传文件最多支持 %{count} 个"
+  en-US: "You can upload up to %{count} files"
+upload.max.mb.size:
+  zh-CN: "单个文件大小超过限制（%{size}MB），请调整后重试"
+  en-US: "File exceeds the size limit (%{size} MB). Please adjust and try again."
+upload.parse.failed:
+  zh-CN: "解析失败"
+  en-US: "Parsing failed"
+upload.retry:
+  zh-CN: "%{message}，点击重试"
+  en-US: "%{message}. Click to retry"
+upload.server.busy:
+  zh-CN: "服务器繁忙"
+  en-US: "Server busy"
+upload.storage.limit:
+  zh-CN: "已上传文件占用空间达到上限（%{limit}GB），可 "
+  en-US: "Uploaded file storage limit reached (%{limit} GB). "
+upload.unsupported.format:
+  zh-CN: "上传的文件包含暂未支持的文件格式，请转换文件格式后重试。支持 PDF、DOC、XLSX、PPT、图片、文本、代码等。"
+  en-US: "The selected files include unsupported formats. Please convert them and try again. Supported: PDF, DOC, XLSX, PPT, images, text, code, and more."
+voice.short:
+  zh-CN: "语音"
+  en-US: "Voice"
+voice.input:
+  zh-CN: "语音输入"
+  en-US: "Voice input"
+voice.input.cancel:
+  zh-CN: "正在转写，点击取消"
+  en-US: "Transcribing. Click to cancel"
+voice.input.empty:
+  zh-CN: "未识别到语音内容"
+  en-US: "No speech detected"
+voice.input.failed:
+  zh-CN: "语音识别失败，请稍后再试"
+  en-US: "Speech recognition failed. Please try again later."
+voice.input.limit.reached:
+  zh-CN: "已达到单次录音时长上限"
+  en-US: "Maximum recording length reached"
+voice.input.no.device:
+  zh-CN: "未检测到麦克风"
+  en-US: "No microphone detected"
+voice.input.permission.denied:
+  zh-CN: "无法使用麦克风，请在系统设置中允许访问"
+  en-US: "Microphone access is blocked. Please allow it in system settings."
+voice.input.requires.https:
+  zh-CN: "非 HTTPS 页面无法使用语音输入"
+  en-US: "Voice input requires HTTPS"
+voice.input.stop:
+  zh-CN: "结束录音并转写"
+  en-US: "Stop recording and transcribe"
+voice.input.timer:
+  zh-CN: "录音中 %{seconds}s"
+  en-US: "Recording %{seconds}s"
+voice.input.too.long:
+  zh-CN: "录音过长，请缩短后重试"
+  en-US: "Recording is too long. Please shorten it and try again."
+voice.unavailable:
+  zh-CN: "当前设备无法录音或朗读"
+  en-US: "Audio capture or playback is unavailable on this device"
+web.search:
+  zh-CN: "网页搜索"
+  en-US: "Web search"
+welcome.message.chat.250808:
+  zh-CN: "今天有什么可以帮到你？"
+  en-US: "How can I help you?"
+location.province.110000:
+  zh-CN: "北京市"
+  en-US: "Beijing Municipality"
+location.province.120000:
+  zh-CN: "天津市"
+  en-US: "Tianjin Municipality"
+location.province.130000:
+  zh-CN: "河北省"
+  en-US: "Hebei Province"
+location.province.140000:
+  zh-CN: "山西省"
+  en-US: "Shanxi Province"
+location.province.150000:
+  zh-CN: "内蒙古自治区"
+  en-US: "Inner Mongolia Autonomous Region"
+location.province.210000:
+  zh-CN: "辽宁省"
+  en-US: "Liaoning Province"
+location.province.220000:
+  zh-CN: "吉林省"
+  en-US: "Jilin Province"
+location.province.230000:
+  zh-CN: "黑龙江省"
+  en-US: "Heilongjiang Province"
+location.province.310000:
+  zh-CN: "上海市"
+  en-US: "Shanghai Municipality"
+location.province.320000:
+  zh-CN: "江苏省"
+  en-US: "Jiangsu Province"
+location.province.330000:
+  zh-CN: "浙江省"
+  en-US: "Zhejiang Province"
+location.province.340000:
+  zh-CN: "安徽省"
+  en-US: "Anhui Province"
+location.province.350000:
+  zh-CN: "福建省"
+  en-US: "Fujian Province"
+location.province.360000:
+  zh-CN: "江西省"
+  en-US: "Jiangxi Province"
+location.province.370000:
+  zh-CN: "山东省"
+  en-US: "Shandong Province"
+location.province.410000:
+  zh-CN: "河南省"
+  en-US: "Henan Province"
+location.province.420000:
+  zh-CN: "湖北省"
+  en-US: "Hubei Province"
+location.province.430000:
+  zh-CN: "湖南省"
+  en-US: "Hunan Province"
+location.province.440000:
+  zh-CN: "广东省"
+  en-US: "Guangdong Province"
+location.province.450000:
+  zh-CN: "广西壮族自治区"
+  en-US: "Guangxi Zhuang Autonomous Region"
+location.province.460000:
+  zh-CN: "海南省"
+  en-US: "Hainan Province"
+location.province.500000:
+  zh-CN: "重庆市"
+  en-US: "Chongqing Municipality"
+location.province.510000:
+  zh-CN: "四川省"
+  en-US: "Sichuan Province"
+location.province.520000:
+  zh-CN: "贵州省"
+  en-US: "Guizhou Province"
+location.province.530000:
+  zh-CN: "云南省"
+  en-US: "Yunnan Province"
+location.province.540000:
+  zh-CN: "西藏自治区"
+  en-US: "Tibet Autonomous Region"
+location.province.610000:
+  zh-CN: "陕西省"
+  en-US: "Shaanxi Province"
+location.province.620000:
+  zh-CN: "甘肃省"
+  en-US: "Gansu Province"
+location.province.630000:
+  zh-CN: "青海省"
+  en-US: "Qinghai Province"
+location.province.640000:
+  zh-CN: "宁夏回族自治区"
+  en-US: "Ningxia Hui Autonomous Region"
+location.province.650000:
+  zh-CN: "新疆维吾尔自治区"
+  en-US: "Xinjiang Uyghur Autonomous Region"
+location.province.710000:
+  zh-CN: "台湾省"
+  en-US: "Taiwan Province"
+location.province.810000:
+  zh-CN: "香港特别行政区"
+  en-US: "Hong Kong Special Administrative Region"
+location.province.820000:
+  zh-CN: "澳门特别行政区"
+  en-US: "Macao Special Administrative Region"
+location.city.110100:
+  zh-CN: "北京市"
+  en-US: "Beijing"
+location.city.120100:
+  zh-CN: "天津市"
+  en-US: "Tianjin"
+location.city.130100:
+  zh-CN: "石家庄市"
+  en-US: "Shijiazhuang City"
+location.city.130200:
+  zh-CN: "唐山市"
+  en-US: "Tangshan City"
+location.city.130300:
+  zh-CN: "秦皇岛市"
+  en-US: "Qinhuangdao City"
+location.city.130400:
+  zh-CN: "邯郸市"
+  en-US: "Handan City"
+location.city.130500:
+  zh-CN: "邢台市"
+  en-US: "Xingtai City"
+location.city.130600:
+  zh-CN: "保定市"
+  en-US: "Baoding City"
+location.city.130700:
+  zh-CN: "张家口市"
+  en-US: "Zhangjiakou City"
+location.city.130800:
+  zh-CN: "承德市"
+  en-US: "Chengde City"
+location.city.130900:
+  zh-CN: "沧州市"
+  en-US: "Cangzhou City"
+location.city.131000:
+  zh-CN: "廊坊市"
+  en-US: "Langfang City"
+location.city.131100:
+  zh-CN: "衡水市"
+  en-US: "Hengshui City"
+location.city.140100:
+  zh-CN: "太原市"
+  en-US: "Taiyuan City"
+location.city.140200:
+  zh-CN: "大同市"
+  en-US: "Datong City"
+location.city.140300:
+  zh-CN: "阳泉市"
+  en-US: "Yangquan City"
+location.city.140400:
+  zh-CN: "长治市"
+  en-US: "Zhangzhi City"
+location.city.140500:
+  zh-CN: "晋城市"
+  en-US: "Jincheng City"
+location.city.140600:
+  zh-CN: "朔州市"
+  en-US: "Shuozhou City"
+location.city.140700:
+  zh-CN: "晋中市"
+  en-US: "Jinzhong City"
+location.city.140800:
+  zh-CN: "运城市"
+  en-US: "Yuncheng City"
+location.city.140900:
+  zh-CN: "忻州市"
+  en-US: "Xinzhou City"
+location.city.141000:
+  zh-CN: "临汾市"
+  en-US: "Linfen City"
+location.city.141100:
+  zh-CN: "吕梁市"
+  en-US: "Lvliang City"
+location.city.150100:
+  zh-CN: "呼和浩特市"
+  en-US: "Hohhot"
+location.city.150200:
+  zh-CN: "包头市"
+  en-US: "Baotou City"
+location.city.150300:
+  zh-CN: "乌海市"
+  en-US: "Wuhai City"
+location.city.150400:
+  zh-CN: "赤峰市"
+  en-US: "Chifeng City"
+location.city.150500:
+  zh-CN: "通辽市"
+  en-US: "Tongliao City"
+location.city.150600:
+  zh-CN: "鄂尔多斯市"
+  en-US: "Eerduosi City"
+location.city.150700:
+  zh-CN: "呼伦贝尔市"
+  en-US: "Hulunbeier City"
+location.city.150800:
+  zh-CN: "巴彦淖尔市"
+  en-US: "Bayannaoer City"
+location.city.150900:
+  zh-CN: "乌兰察布市"
+  en-US: "Wulanchabu City"
+location.city.152200:
+  zh-CN: "兴安盟"
+  en-US: "Xingan League"
+location.city.152500:
+  zh-CN: "锡林郭勒盟"
+  en-US: "Xilinguolei League"
+location.city.152900:
+  zh-CN: "阿拉善盟"
+  en-US: "Alashan League"
+location.city.210100:
+  zh-CN: "沈阳市"
+  en-US: "Shenyang City"
+location.city.210200:
+  zh-CN: "大连市"
+  en-US: "Dalian City"
+location.city.210300:
+  zh-CN: "鞍山市"
+  en-US: "Anshan City"
+location.city.210400:
+  zh-CN: "抚顺市"
+  en-US: "Fushun City"
+location.city.210500:
+  zh-CN: "本溪市"
+  en-US: "Benxi City"
+location.city.210600:
+  zh-CN: "丹东市"
+  en-US: "Dandong City"
+location.city.210700:
+  zh-CN: "锦州市"
+  en-US: "Jinzhou City"
+location.city.210800:
+  zh-CN: "营口市"
+  en-US: "Yingkou City"
+location.city.210900:
+  zh-CN: "阜新市"
+  en-US: "Fuxin City"
+location.city.211000:
+  zh-CN: "辽阳市"
+  en-US: "Liaoyang City"
+location.city.211100:
+  zh-CN: "盘锦市"
+  en-US: "Panjin City"
+location.city.211200:
+  zh-CN: "铁岭市"
+  en-US: "Tieling City"
+location.city.211300:
+  zh-CN: "朝阳市"
+  en-US: "Zhaoyang City"
+location.city.211400:
+  zh-CN: "葫芦岛市"
+  en-US: "Huludao City"
+location.city.220100:
+  zh-CN: "长春市"
+  en-US: "Changchun City"
+location.city.220200:
+  zh-CN: "吉林市"
+  en-US: "Jilin City"
+location.city.220300:
+  zh-CN: "四平市"
+  en-US: "Siping City"
+location.city.220400:
+  zh-CN: "辽源市"
+  en-US: "Liaoyuan City"
+location.city.220500:
+  zh-CN: "通化市"
+  en-US: "Tonghua City"
+location.city.220600:
+  zh-CN: "白山市"
+  en-US: "Baishan City"
+location.city.220700:
+  zh-CN: "松原市"
+  en-US: "Songyuan City"
+location.city.220800:
+  zh-CN: "白城市"
+  en-US: "Baicheng City"
+location.city.222400:
+  zh-CN: "延边朝鲜族自治州"
+  en-US: "Yanbian Korean Autonomous Prefecture"
+location.city.230100:
+  zh-CN: "哈尔滨市"
+  en-US: "Harbin"
+location.city.230200:
+  zh-CN: "齐齐哈尔市"
+  en-US: "Qiqihar"
+location.city.230300:
+  zh-CN: "鸡西市"
+  en-US: "Jixi City"
+location.city.230400:
+  zh-CN: "鹤岗市"
+  en-US: "Hegang City"
+location.city.230500:
+  zh-CN: "双鸭山市"
+  en-US: "Shuangyashan City"
+location.city.230600:
+  zh-CN: "大庆市"
+  en-US: "Daqing City"
+location.city.230700:
+  zh-CN: "伊春市"
+  en-US: "Yichun City"
+location.city.230800:
+  zh-CN: "佳木斯市"
+  en-US: "Jiamusi City"
+location.city.230900:
+  zh-CN: "七台河市"
+  en-US: "Qitaihe City"
+location.city.231000:
+  zh-CN: "牡丹江市"
+  en-US: "Mudanjiang City"
+location.city.231100:
+  zh-CN: "黑河市"
+  en-US: "Heihe City"
+location.city.231200:
+  zh-CN: "绥化市"
+  en-US: "Suihua City"
+location.city.232700:
+  zh-CN: "大兴安岭地区"
+  en-US: "Daxinganling Prefecture"
+location.city.310100:
+  zh-CN: "上海市"
+  en-US: "Shanghai"
+location.city.320100:
+  zh-CN: "南京市"
+  en-US: "Nanjing"
+location.city.320200:
+  zh-CN: "无锡市"
+  en-US: "Wuxi City"
+location.city.320300:
+  zh-CN: "徐州市"
+  en-US: "Xuzhou City"
+location.city.320400:
+  zh-CN: "常州市"
+  en-US: "Changzhou City"
+location.city.320500:
+  zh-CN: "苏州市"
+  en-US: "Suzhou City"
+location.city.320600:
+  zh-CN: "南通市"
+  en-US: "Nantong City"
+location.city.320700:
+  zh-CN: "连云港市"
+  en-US: "Lianyungang City"
+location.city.320800:
+  zh-CN: "淮安市"
+  en-US: "Huaian City"
+location.city.320900:
+  zh-CN: "盐城市"
+  en-US: "Yancheng City"
+location.city.321000:
+  zh-CN: "扬州市"
+  en-US: "Yangzhou City"
+location.city.321100:
+  zh-CN: "镇江市"
+  en-US: "Zhenjiang City"
+location.city.321200:
+  zh-CN: "泰州市"
+  en-US: "Taizhou City"
+location.city.321300:
+  zh-CN: "宿迁市"
+  en-US: "Suqian City"
+location.city.330100:
+  zh-CN: "杭州市"
+  en-US: "Hangzhou"
+location.city.330200:
+  zh-CN: "宁波市"
+  en-US: "Ningbo City"
+location.city.330300:
+  zh-CN: "温州市"
+  en-US: "Wenzhou City"
+location.city.330400:
+  zh-CN: "嘉兴市"
+  en-US: "Jiaxing City"
+location.city.330500:
+  zh-CN: "湖州市"
+  en-US: "Huzhou City"
+location.city.330600:
+  zh-CN: "绍兴市"
+  en-US: "Shaoxing City"
+location.city.330700:
+  zh-CN: "金华市"
+  en-US: "Jinhua City"
+location.city.330800:
+  zh-CN: "衢州市"
+  en-US: "Quzhou City"
+location.city.330900:
+  zh-CN: "舟山市"
+  en-US: "Zhoushan City"
+location.city.331000:
+  zh-CN: "台州市"
+  en-US: "Taizhou City"
+location.city.331100:
+  zh-CN: "丽水市"
+  en-US: "Lishui City"
+location.city.340100:
+  zh-CN: "合肥市"
+  en-US: "Hefei City"
+location.city.340200:
+  zh-CN: "芜湖市"
+  en-US: "Wuhu City"
+location.city.340300:
+  zh-CN: "蚌埠市"
+  en-US: "Bengbu City"
+location.city.340400:
+  zh-CN: "淮南市"
+  en-US: "Huainan City"
+location.city.340500:
+  zh-CN: "马鞍山市"
+  en-US: "Maanshan City"
+location.city.340600:
+  zh-CN: "淮北市"
+  en-US: "Huaibei City"
+location.city.340700:
+  zh-CN: "铜陵市"
+  en-US: "Tongling City"
+location.city.340800:
+  zh-CN: "安庆市"
+  en-US: "Anqing City"
+location.city.341000:
+  zh-CN: "黄山市"
+  en-US: "Huangshan City"
+location.city.341100:
+  zh-CN: "滁州市"
+  en-US: "Chuzhou City"
+location.city.341200:
+  zh-CN: "阜阳市"
+  en-US: "Fuyang City"
+location.city.341300:
+  zh-CN: "宿州市"
+  en-US: "Suzhou City"
+location.city.341500:
+  zh-CN: "六安市"
+  en-US: "Luan City"
+location.city.341600:
+  zh-CN: "亳州市"
+  en-US: "Bozhou City"
+location.city.341700:
+  zh-CN: "池州市"
+  en-US: "Chizhou City"
+location.city.341800:
+  zh-CN: "宣城市"
+  en-US: "Xuancheng City"
+location.city.350100:
+  zh-CN: "福州市"
+  en-US: "Fuzhou City"
+location.city.350200:
+  zh-CN: "厦门市"
+  en-US: "Xiamen City"
+location.city.350300:
+  zh-CN: "莆田市"
+  en-US: "Putian City"
+location.city.350400:
+  zh-CN: "三明市"
+  en-US: "Sanming City"
+location.city.350500:
+  zh-CN: "泉州市"
+  en-US: "Quanzhou City"
+location.city.350600:
+  zh-CN: "漳州市"
+  en-US: "Zhangzhou City"
+location.city.350700:
+  zh-CN: "南平市"
+  en-US: "Nanping City"
+location.city.350800:
+  zh-CN: "龙岩市"
+  en-US: "Longyan City"
+location.city.350900:
+  zh-CN: "宁德市"
+  en-US: "Ningde City"
+location.city.360100:
+  zh-CN: "南昌市"
+  en-US: "Nanchang City"
+location.city.360200:
+  zh-CN: "景德镇市"
+  en-US: "Jingdezhen City"
+location.city.360300:
+  zh-CN: "萍乡市"
+  en-US: "Pingxiang City"
+location.city.360400:
+  zh-CN: "九江市"
+  en-US: "Jiujiang City"
+location.city.360500:
+  zh-CN: "新余市"
+  en-US: "Xinyu City"
+location.city.360600:
+  zh-CN: "鹰潭市"
+  en-US: "Yingtan City"
+location.city.360700:
+  zh-CN: "赣州市"
+  en-US: "Ganzhou City"
+location.city.360800:
+  zh-CN: "吉安市"
+  en-US: "Jian City"
+location.city.360900:
+  zh-CN: "宜春市"
+  en-US: "Yichun City"
+location.city.361000:
+  zh-CN: "抚州市"
+  en-US: "Fuzhou City"
+location.city.361100:
+  zh-CN: "上饶市"
+  en-US: "Shangrao City"
+location.city.370100:
+  zh-CN: "济南市"
+  en-US: "Jinan City"
+location.city.370200:
+  zh-CN: "青岛市"
+  en-US: "Qingdao City"
+location.city.370300:
+  zh-CN: "淄博市"
+  en-US: "Zibo City"
+location.city.370400:
+  zh-CN: "枣庄市"
+  en-US: "Zaozhuang City"
+location.city.370500:
+  zh-CN: "东营市"
+  en-US: "Dongying City"
+location.city.370600:
+  zh-CN: "烟台市"
+  en-US: "Yantai City"
+location.city.370700:
+  zh-CN: "潍坊市"
+  en-US: "Weifang City"
+location.city.370800:
+  zh-CN: "济宁市"
+  en-US: "Jining City"
+location.city.370900:
+  zh-CN: "泰安市"
+  en-US: "Taian City"
+location.city.371000:
+  zh-CN: "威海市"
+  en-US: "Weihai City"
+location.city.371100:
+  zh-CN: "日照市"
+  en-US: "Rizhao City"
+location.city.371300:
+  zh-CN: "临沂市"
+  en-US: "Linyi City"
+location.city.371400:
+  zh-CN: "德州市"
+  en-US: "Dezhou City"
+location.city.371500:
+  zh-CN: "聊城市"
+  en-US: "Liaocheng City"
+location.city.371600:
+  zh-CN: "滨州市"
+  en-US: "Binzhou City"
+location.city.371700:
+  zh-CN: "菏泽市"
+  en-US: "Heze City"
+location.city.410100:
+  zh-CN: "郑州市"
+  en-US: "Zhengzhou City"
+location.city.410200:
+  zh-CN: "开封市"
+  en-US: "Kaifeng City"
+location.city.410300:
+  zh-CN: "洛阳市"
+  en-US: "Luoyang City"
+location.city.410400:
+  zh-CN: "平顶山市"
+  en-US: "Pingdingshan City"
+location.city.410500:
+  zh-CN: "安阳市"
+  en-US: "Anyang City"
+location.city.410600:
+  zh-CN: "鹤壁市"
+  en-US: "Hebi City"
+location.city.410700:
+  zh-CN: "新乡市"
+  en-US: "Xinxiang City"
+location.city.410800:
+  zh-CN: "焦作市"
+  en-US: "Jiaozuo City"
+location.city.410900:
+  zh-CN: "濮阳市"
+  en-US: "Puyang City"
+location.city.411000:
+  zh-CN: "许昌市"
+  en-US: "Xuchang City"
+location.city.411100:
+  zh-CN: "漯河市"
+  en-US: "Tahe City"
+location.city.411200:
+  zh-CN: "三门峡市"
+  en-US: "Sanmenxia City"
+location.city.411300:
+  zh-CN: "南阳市"
+  en-US: "Nanyang City"
+location.city.411400:
+  zh-CN: "商丘市"
+  en-US: "Shangqiu City"
+location.city.411500:
+  zh-CN: "信阳市"
+  en-US: "Xinyang City"
+location.city.411600:
+  zh-CN: "周口市"
+  en-US: "Zhoukou City"
+location.city.411700:
+  zh-CN: "驻马店市"
+  en-US: "Zhumadian City"
+location.city.419001:
+  zh-CN: "济源市"
+  en-US: "Jiyuan City"
+location.city.420100:
+  zh-CN: "武汉市"
+  en-US: "Wuhan"
+location.city.420200:
+  zh-CN: "黄石市"
+  en-US: "Huangshi City"
+location.city.420300:
+  zh-CN: "十堰市"
+  en-US: "Shiyan City"
+location.city.420500:
+  zh-CN: "宜昌市"
+  en-US: "Yichang City"
+location.city.420600:
+  zh-CN: "襄阳市"
+  en-US: "Xiangyang City"
+location.city.420700:
+  zh-CN: "鄂州市"
+  en-US: "Ezhou City"
+location.city.420800:
+  zh-CN: "荆门市"
+  en-US: "Jingmen City"
+location.city.420900:
+  zh-CN: "孝感市"
+  en-US: "Xiaogan City"
+location.city.421000:
+  zh-CN: "荆州市"
+  en-US: "Jingzhou City"
+location.city.421100:
+  zh-CN: "黄冈市"
+  en-US: "Huanggang City"
+location.city.421200:
+  zh-CN: "咸宁市"
+  en-US: "Xianning City"
+location.city.421300:
+  zh-CN: "随州市"
+  en-US: "Suizhou City"
+location.city.422800:
+  zh-CN: "恩施土家族苗族自治州"
+  en-US: "Enshi Tujia Miao Autonomous Prefecture"
+location.city.429004:
+  zh-CN: "仙桃市"
+  en-US: "Xiantao City"
+location.city.429005:
+  zh-CN: "潜江市"
+  en-US: "Qianjiang City"
+location.city.429006:
+  zh-CN: "天门市"
+  en-US: "Tianmen City"
+location.city.429021:
+  zh-CN: "神农架林区"
+  en-US: "Shennongjia Forestry District"
+location.city.430100:
+  zh-CN: "长沙市"
+  en-US: "Changsha City"
+location.city.430200:
+  zh-CN: "株洲市"
+  en-US: "Zhuzhou City"
+location.city.430300:
+  zh-CN: "湘潭市"
+  en-US: "Xiangtan City"
+location.city.430400:
+  zh-CN: "衡阳市"
+  en-US: "Hengyang City"
+location.city.430500:
+  zh-CN: "邵阳市"
+  en-US: "Shaoyang City"
+location.city.430600:
+  zh-CN: "岳阳市"
+  en-US: "Yueyang City"
+location.city.430700:
+  zh-CN: "常德市"
+  en-US: "Changde City"
+location.city.430800:
+  zh-CN: "张家界市"
+  en-US: "Zhangjiajie City"
+location.city.430900:
+  zh-CN: "益阳市"
+  en-US: "Yiyang City"
+location.city.431000:
+  zh-CN: "郴州市"
+  en-US: "Chenzhou City"
+location.city.431100:
+  zh-CN: "永州市"
+  en-US: "Yongzhou City"
+location.city.431200:
+  zh-CN: "怀化市"
+  en-US: "Huaihua City"
+location.city.431300:
+  zh-CN: "娄底市"
+  en-US: "Loudi City"
+location.city.433100:
+  zh-CN: "湘西土家族苗族自治州"
+  en-US: "Xiangxi Tujia Miao Autonomous Prefecture"
+location.city.440100:
+  zh-CN: "广州市"
+  en-US: "Guangzhou"
+location.city.440200:
+  zh-CN: "韶关市"
+  en-US: "Shaoguan City"
+location.city.440300:
+  zh-CN: "深圳市"
+  en-US: "Shenzhen"
+location.city.440400:
+  zh-CN: "珠海市"
+  en-US: "Zhuhai City"
+location.city.440500:
+  zh-CN: "汕头市"
+  en-US: "Shantou City"
+location.city.440600:
+  zh-CN: "佛山市"
+  en-US: "Foshan City"
+location.city.440700:
+  zh-CN: "江门市"
+  en-US: "Jiangmen City"
+location.city.440800:
+  zh-CN: "湛江市"
+  en-US: "Zhanjiang City"
+location.city.440900:
+  zh-CN: "茂名市"
+  en-US: "Maoming City"
+location.city.441200:
+  zh-CN: "肇庆市"
+  en-US: "Zhaoqing City"
+location.city.441300:
+  zh-CN: "惠州市"
+  en-US: "Huizhou City"
+location.city.441400:
+  zh-CN: "梅州市"
+  en-US: "Meizhou City"
+location.city.441500:
+  zh-CN: "汕尾市"
+  en-US: "Shanwei City"
+location.city.441600:
+  zh-CN: "河源市"
+  en-US: "Heyuan City"
+location.city.441700:
+  zh-CN: "阳江市"
+  en-US: "Yangjiang City"
+location.city.441800:
+  zh-CN: "清远市"
+  en-US: "Qingyuan City"
+location.city.441900:
+  zh-CN: "东莞市"
+  en-US: "Dongguan City"
+location.city.442000:
+  zh-CN: "中山市"
+  en-US: "Zhongshan City"
+location.city.445100:
+  zh-CN: "潮州市"
+  en-US: "Chaozhou City"
+location.city.445200:
+  zh-CN: "揭阳市"
+  en-US: "Jieyang City"
+location.city.445300:
+  zh-CN: "云浮市"
+  en-US: "Yunfu City"
+location.city.450100:
+  zh-CN: "南宁市"
+  en-US: "Nanning"
+location.city.450200:
+  zh-CN: "柳州市"
+  en-US: "Liuzhou City"
+location.city.450300:
+  zh-CN: "桂林市"
+  en-US: "Guilin City"
+location.city.450400:
+  zh-CN: "梧州市"
+  en-US: "Wuzhou City"
+location.city.450500:
+  zh-CN: "北海市"
+  en-US: "Beihai City"
+location.city.450600:
+  zh-CN: "防城港市"
+  en-US: "Fangchenggang City"
+location.city.450700:
+  zh-CN: "钦州市"
+  en-US: "Qinzhou City"
+location.city.450800:
+  zh-CN: "贵港市"
+  en-US: "Guigang City"
+location.city.450900:
+  zh-CN: "玉林市"
+  en-US: "Yulin City"
+location.city.451000:
+  zh-CN: "百色市"
+  en-US: "Baise City"
+location.city.451100:
+  zh-CN: "贺州市"
+  en-US: "Hezhou City"
+location.city.451200:
+  zh-CN: "河池市"
+  en-US: "Hechi City"
+location.city.451300:
+  zh-CN: "来宾市"
+  en-US: "Laibin City"
+location.city.451400:
+  zh-CN: "崇左市"
+  en-US: "Chongzuo City"
+location.city.460100:
+  zh-CN: "海口市"
+  en-US: "Haikou City"
+location.city.460200:
+  zh-CN: "三亚市"
+  en-US: "Sanya City"
+location.city.460300:
+  zh-CN: "三沙市"
+  en-US: "Sansha City"
+location.city.460400:
+  zh-CN: "儋州市"
+  en-US: "Danzhou City"
+location.city.469001:
+  zh-CN: "五指山市"
+  en-US: "Wuzhishan City"
+location.city.469002:
+  zh-CN: "琼海市"
+  en-US: "Qionghai City"
+location.city.469005:
+  zh-CN: "文昌市"
+  en-US: "Wenchang City"
+location.city.469006:
+  zh-CN: "万宁市"
+  en-US: "Wanning City"
+location.city.469007:
+  zh-CN: "东方市"
+  en-US: "Dongfang City"
+location.city.469021:
+  zh-CN: "定安县"
+  en-US: "Dingan County"
+location.city.469022:
+  zh-CN: "屯昌县"
+  en-US: "Tunchang County"
+location.city.469023:
+  zh-CN: "澄迈县"
+  en-US: "Chengmai County"
+location.city.469024:
+  zh-CN: "临高县"
+  en-US: "Lingao County"
+location.city.469025:
+  zh-CN: "白沙黎族自治县"
+  en-US: "Baisha Li Autonomous County"
+location.city.469026:
+  zh-CN: "昌江黎族自治县"
+  en-US: "Changjiang Li Autonomous County"
+location.city.469027:
+  zh-CN: "乐东黎族自治县"
+  en-US: "Ledong Li Autonomous County"
+location.city.469028:
+  zh-CN: "陵水黎族自治县"
+  en-US: "Lingshui Li Autonomous County"
+location.city.469029:
+  zh-CN: "保亭黎族苗族自治县"
+  en-US: "Baoting Li Miao Autonomous County"
+location.city.469030:
+  zh-CN: "琼中黎族苗族自治县"
+  en-US: "Qiongzhong Li Miao Autonomous County"
+location.city.500100:
+  zh-CN: "重庆市"
+  en-US: "Chongqing"
+location.city.510100:
+  zh-CN: "成都市"
+  en-US: "Chengdu"
+location.city.510300:
+  zh-CN: "自贡市"
+  en-US: "Zigong City"
+location.city.510400:
+  zh-CN: "攀枝花市"
+  en-US: "Panzhihua City"
+location.city.510500:
+  zh-CN: "泸州市"
+  en-US: "Luzhou City"
+location.city.510600:
+  zh-CN: "德阳市"
+  en-US: "Deyang City"
+location.city.510700:
+  zh-CN: "绵阳市"
+  en-US: "Mianyang City"
+location.city.510800:
+  zh-CN: "广元市"
+  en-US: "Guangyuan City"
+location.city.510900:
+  zh-CN: "遂宁市"
+  en-US: "Suining City"
+location.city.511000:
+  zh-CN: "内江市"
+  en-US: "Neijiang City"
+location.city.511100:
+  zh-CN: "乐山市"
+  en-US: "Leshan City"
+location.city.511300:
+  zh-CN: "南充市"
+  en-US: "Nanchong City"
+location.city.511400:
+  zh-CN: "眉山市"
+  en-US: "Meishan City"
+location.city.511500:
+  zh-CN: "宜宾市"
+  en-US: "Yibin City"
+location.city.511600:
+  zh-CN: "广安市"
+  en-US: "Guangan City"
+location.city.511700:
+  zh-CN: "达州市"
+  en-US: "Dazhou City"
+location.city.511800:
+  zh-CN: "雅安市"
+  en-US: "Yaan City"
+location.city.511900:
+  zh-CN: "巴中市"
+  en-US: "Bazhong City"
+location.city.512000:
+  zh-CN: "资阳市"
+  en-US: "Ziyang City"
+location.city.513200:
+  zh-CN: "阿坝藏族羌族自治州"
+  en-US: "Aba Tibetan Qiang Autonomous Prefecture"
+location.city.513300:
+  zh-CN: "甘孜藏族自治州"
+  en-US: "Ganzi Tibetan Autonomous Prefecture"
+location.city.513400:
+  zh-CN: "凉山彝族自治州"
+  en-US: "Liangshan Yi Autonomous Prefecture"
+location.city.520100:
+  zh-CN: "贵阳市"
+  en-US: "Guiyang City"
+location.city.520200:
+  zh-CN: "六盘水市"
+  en-US: "Liupanshui City"
+location.city.520300:
+  zh-CN: "遵义市"
+  en-US: "Zunyi City"
+location.city.520400:
+  zh-CN: "安顺市"
+  en-US: "Anshun City"
+location.city.520500:
+  zh-CN: "毕节市"
+  en-US: "Bijie City"
+location.city.520600:
+  zh-CN: "铜仁市"
+  en-US: "Tongren City"
+location.city.522300:
+  zh-CN: "黔西南布依族苗族自治州"
+  en-US: "Qianxinan Bouyei Miao Autonomous Prefecture"
+location.city.522600:
+  zh-CN: "黔东南苗族侗族自治州"
+  en-US: "Qiandongnan Miao Dong Autonomous Prefecture"
+location.city.522700:
+  zh-CN: "黔南布依族苗族自治州"
+  en-US: "Qiannan Bouyei Miao Autonomous Prefecture"
+location.city.530100:
+  zh-CN: "昆明市"
+  en-US: "Kunming City"
+location.city.530300:
+  zh-CN: "曲靖市"
+  en-US: "Qujing City"
+location.city.530400:
+  zh-CN: "玉溪市"
+  en-US: "Yuxi City"
+location.city.530500:
+  zh-CN: "保山市"
+  en-US: "Baoshan City"
+location.city.530600:
+  zh-CN: "昭通市"
+  en-US: "Zhaotong City"
+location.city.530700:
+  zh-CN: "丽江市"
+  en-US: "Lijiang City"
+location.city.530800:
+  zh-CN: "普洱市"
+  en-US: "Puer City"
+location.city.530900:
+  zh-CN: "临沧市"
+  en-US: "Lincang City"
+location.city.532300:
+  zh-CN: "楚雄彝族自治州"
+  en-US: "Chuxiong Yi Autonomous Prefecture"
+location.city.532500:
+  zh-CN: "红河哈尼族彝族自治州"
+  en-US: "Honghe Hani Yi Autonomous Prefecture"
+location.city.532600:
+  zh-CN: "文山壮族苗族自治州"
+  en-US: "Wenshan Zhuang Miao Autonomous Prefecture"
+location.city.532800:
+  zh-CN: "西双版纳傣族自治州"
+  en-US: "Xishuangbanna Dai Autonomous Prefecture"
+location.city.532900:
+  zh-CN: "大理白族自治州"
+  en-US: "Dali Bai Autonomous Prefecture"
+location.city.533100:
+  zh-CN: "德宏傣族景颇族自治州"
+  en-US: "Dehong Dai Jingpo Autonomous Prefecture"
+location.city.533300:
+  zh-CN: "怒江傈僳族自治州"
+  en-US: "Nujiang Lisu Autonomous Prefecture"
+location.city.533400:
+  zh-CN: "迪庆藏族自治州"
+  en-US: "Diqing Tibetan Autonomous Prefecture"
+location.city.540100:
+  zh-CN: "拉萨市"
+  en-US: "Lhasa"
+location.city.540200:
+  zh-CN: "日喀则市"
+  en-US: "Shigatse"
+location.city.540300:
+  zh-CN: "昌都市"
+  en-US: "Qamdo"
+location.city.540400:
+  zh-CN: "林芝市"
+  en-US: "Nyingchi"
+location.city.540500:
+  zh-CN: "山南市"
+  en-US: "Shannan City"
+location.city.540600:
+  zh-CN: "那曲市"
+  en-US: "Naqu City"
+location.city.542500:
+  zh-CN: "阿里地区"
+  en-US: "Ali Prefecture"
+location.city.610100:
+  zh-CN: "西安市"
+  en-US: "Xi'an"
+location.city.610200:
+  zh-CN: "铜川市"
+  en-US: "Tongchuan City"
+location.city.610300:
+  zh-CN: "宝鸡市"
+  en-US: "Baoji City"
+location.city.610400:
+  zh-CN: "咸阳市"
+  en-US: "Xianyang City"
+location.city.610500:
+  zh-CN: "渭南市"
+  en-US: "Weinan City"
+location.city.610600:
+  zh-CN: "延安市"
+  en-US: "Yanan City"
+location.city.610700:
+  zh-CN: "汉中市"
+  en-US: "Hanzhong City"
+location.city.610800:
+  zh-CN: "榆林市"
+  en-US: "Yulin City"
+location.city.610900:
+  zh-CN: "安康市"
+  en-US: "Ankang City"
+location.city.611000:
+  zh-CN: "商洛市"
+  en-US: "Shangluo City"
+location.city.620100:
+  zh-CN: "兰州市"
+  en-US: "Lanzhou City"
+location.city.620200:
+  zh-CN: "嘉峪关市"
+  en-US: "Jiayuguan City"
+location.city.620300:
+  zh-CN: "金昌市"
+  en-US: "Jinchang City"
+location.city.620400:
+  zh-CN: "白银市"
+  en-US: "Baiyin City"
+location.city.620500:
+  zh-CN: "天水市"
+  en-US: "Tianshui City"
+location.city.620600:
+  zh-CN: "武威市"
+  en-US: "Wuwei City"
+location.city.620700:
+  zh-CN: "张掖市"
+  en-US: "Zhangye City"
+location.city.620800:
+  zh-CN: "平凉市"
+  en-US: "Pingliang City"
+location.city.620900:
+  zh-CN: "酒泉市"
+  en-US: "Jiuquan City"
+location.city.621000:
+  zh-CN: "庆阳市"
+  en-US: "Qingyang City"
+location.city.621100:
+  zh-CN: "定西市"
+  en-US: "Dingxi City"
+location.city.621200:
+  zh-CN: "陇南市"
+  en-US: "Longnan City"
+location.city.622900:
+  zh-CN: "临夏回族自治州"
+  en-US: "Linxia Hui Autonomous Prefecture"
+location.city.623000:
+  zh-CN: "甘南藏族自治州"
+  en-US: "Gannan Tibetan Autonomous Prefecture"
+location.city.630100:
+  zh-CN: "西宁市"
+  en-US: "Xining City"
+location.city.630200:
+  zh-CN: "海东市"
+  en-US: "Haidong City"
+location.city.632200:
+  zh-CN: "海北藏族自治州"
+  en-US: "Haibei Tibetan Autonomous Prefecture"
+location.city.632300:
+  zh-CN: "黄南藏族自治州"
+  en-US: "Huangnan Tibetan Autonomous Prefecture"
+location.city.632500:
+  zh-CN: "海南藏族自治州"
+  en-US: "Hainan Tibetan Autonomous Prefecture"
+location.city.632600:
+  zh-CN: "果洛藏族自治州"
+  en-US: "Guoluo Tibetan Autonomous Prefecture"
+location.city.632700:
+  zh-CN: "玉树藏族自治州"
+  en-US: "Yushu Tibetan Autonomous Prefecture"
+location.city.632800:
+  zh-CN: "海西蒙古族藏族自治州"
+  en-US: "Haixi Mongol Tibetan Autonomous Prefecture"
+location.city.640100:
+  zh-CN: "银川市"
+  en-US: "Yinchuan City"
+location.city.640200:
+  zh-CN: "石嘴山市"
+  en-US: "Shizuishan City"
+location.city.640300:
+  zh-CN: "吴忠市"
+  en-US: "Wuzhong City"
+location.city.640400:
+  zh-CN: "固原市"
+  en-US: "Guyuan City"
+location.city.640500:
+  zh-CN: "中卫市"
+  en-US: "Zhongwei City"
+location.city.650100:
+  zh-CN: "乌鲁木齐市"
+  en-US: "Urumqi"
+location.city.650200:
+  zh-CN: "克拉玛依市"
+  en-US: "Kelamayi City"
+location.city.650400:
+  zh-CN: "吐鲁番市"
+  en-US: "Turpan"
+location.city.650500:
+  zh-CN: "哈密市"
+  en-US: "Hami"
+location.city.652300:
+  zh-CN: "昌吉回族自治州"
+  en-US: "Changji Hui Autonomous Prefecture"
+location.city.652700:
+  zh-CN: "博尔塔拉蒙古自治州"
+  en-US: "Boertala Mongol Autonomous Prefecture"
+location.city.652800:
+  zh-CN: "巴音郭楞蒙古自治州"
+  en-US: "Bayinguoleng Mongol Autonomous Prefecture"
+location.city.652900:
+  zh-CN: "阿克苏地区"
+  en-US: "Aksu Prefecture"
+location.city.653000:
+  zh-CN: "克孜勒苏柯尔克孜自治州"
+  en-US: "Kezileisu Kirgiz Autonomous Prefecture"
+location.city.653100:
+  zh-CN: "喀什地区"
+  en-US: "Kashgar Prefecture"
+location.city.653200:
+  zh-CN: "和田地区"
+  en-US: "Hotan Prefecture"
+location.city.654000:
+  zh-CN: "伊犁哈萨克自治州"
+  en-US: "Yilihasake Autonomous Prefecture"
+location.city.654200:
+  zh-CN: "塔城地区"
+  en-US: "Tacheng Prefecture"
+location.city.654300:
+  zh-CN: "阿勒泰地区"
+  en-US: "Aleitai Prefecture"
+location.city.659001:
+  zh-CN: "石河子市"
+  en-US: "Shihezi City"
+location.city.659002:
+  zh-CN: "阿拉尔市"
+  en-US: "Alaer City"
+location.city.659003:
+  zh-CN: "图木舒克市"
+  en-US: "Tumushuke City"
+location.city.659004:
+  zh-CN: "五家渠市"
+  en-US: "Wujiaqu City"
+location.city.659005:
+  zh-CN: "北屯市"
+  en-US: "Beitun City"
+location.city.659006:
+  zh-CN: "铁门关市"
+  en-US: "Tiemenguan City"
+location.city.659007:
+  zh-CN: "双河市"
+  en-US: "Shuanghe City"
+location.city.659008:
+  zh-CN: "可克达拉市"
+  en-US: "Kekedala City"
+location.city.659009:
+  zh-CN: "昆玉市"
+  en-US: "Kunyu City"
+location.city.659010:
+  zh-CN: "胡杨河市"
+  en-US: "Huyanghe City"
+location.city.659011:
+  zh-CN: "新星市"
+  en-US: "Xinxing City"
+location.city.659012:
+  zh-CN: "白杨市"
+  en-US: "Baiyang City"
+location.city.659013:
+  zh-CN: "草湖市"
+  en-US: "Caohu City"
+location.city.710100:
+  zh-CN: "台北市"
+  en-US: "Taipei"
+location.city.710200:
+  zh-CN: "高雄市"
+  en-US: "Kaohsiung"
+location.city.710300:
+  zh-CN: "台南市"
+  en-US: "Tainan"
+location.city.710400:
+  zh-CN: "台中市"
+  en-US: "Taichung"
+location.city.710500:
+  zh-CN: "金门县"
+  en-US: "Jinmen County"
+location.city.710600:
+  zh-CN: "南投县"
+  en-US: "Nantou County"
+location.city.710700:
+  zh-CN: "基隆市"
+  en-US: "Keelung"
+location.city.710800:
+  zh-CN: "新竹市"
+  en-US: "Hsinchu"
+location.city.710900:
+  zh-CN: "嘉义市"
+  en-US: "Chiayi"
+location.city.711100:
+  zh-CN: "新北市"
+  en-US: "New Taipei"
+location.city.711200:
+  zh-CN: "宜兰县"
+  en-US: "Yilan County"
+location.city.711300:
+  zh-CN: "新竹县"
+  en-US: "Xinzhu County"
+location.city.711400:
+  zh-CN: "桃园市"
+  en-US: "Taoyuan"
+location.city.711500:
+  zh-CN: "苗栗县"
+  en-US: "Miaoli County"
+location.city.711700:
+  zh-CN: "彰化县"
+  en-US: "Zhanghua County"
+location.city.711900:
+  zh-CN: "嘉义县"
+  en-US: "Jiayi County"
+location.city.712100:
+  zh-CN: "云林县"
+  en-US: "Yunlin County"
+location.city.712400:
+  zh-CN: "屏东县"
+  en-US: "Pingdong County"
+location.city.712500:
+  zh-CN: "台东县"
+  en-US: "Taidong County"
+location.city.712600:
+  zh-CN: "花莲县"
+  en-US: "Hualian County"
+location.city.712700:
+  zh-CN: "澎湖县"
+  en-US: "Penghu County"
+location.city.712800:
+  zh-CN: "连江县"
+  en-US: "Lianjiang County"
+location.region.ae:
+  zh-CN: "阿拉伯联合酋长国"
+  en-US: "United Arab Emirates"
+location.region.ar:
+  zh-CN: "阿根廷"
+  en-US: "Argentina"
+location.region.at:
+  zh-CN: "奥地利"
+  en-US: "Austria"
+location.region.au:
+  zh-CN: "澳大利亚"
+  en-US: "Australia"
+location.region.be:
+  zh-CN: "比利时"
+  en-US: "Belgium"
+location.region.br:
+  zh-CN: "巴西"
+  en-US: "Brazil"
+location.region.ca:
+  zh-CN: "加拿大"
+  en-US: "Canada"
+location.region.ch:
+  zh-CN: "瑞士"
+  en-US: "Switzerland"
+location.region.cl:
+  zh-CN: "智利"
+  en-US: "Chile"
+location.region.cn:
+  zh-CN: "中国"
+  en-US: "China"
+location.region.de:
+  zh-CN: "德国"
+  en-US: "Germany"
+location.region.dk:
+  zh-CN: "丹麦"
+  en-US: "Denmark"
+location.region.eg:
+  zh-CN: "埃及"
+  en-US: "Egypt"
+location.region.es:
+  zh-CN: "西班牙"
+  en-US: "Spain"
+location.region.fi:
+  zh-CN: "芬兰"
+  en-US: "Finland"
+location.region.fr:
+  zh-CN: "法国"
+  en-US: "France"
+location.region.gb:
+  zh-CN: "英国"
+  en-US: "United Kingdom"
+location.region.hk:
+  zh-CN: "中国香港"
+  en-US: "Hong Kong, China"
+location.region.id:
+  zh-CN: "印度尼西亚"
+  en-US: "Indonesia"
+location.region.ie:
+  zh-CN: "爱尔兰"
+  en-US: "Ireland"
+location.region.il:
+  zh-CN: "以色列"
+  en-US: "Israel"
+location.region.in:
+  zh-CN: "印度"
+  en-US: "India"
+location.region.it:
+  zh-CN: "意大利"
+  en-US: "Italy"
+location.region.jp:
+  zh-CN: "日本"
+  en-US: "Japan"
+location.region.kr:
+  zh-CN: "韩国"
+  en-US: "South Korea"
+location.region.mo:
+  zh-CN: "中国澳门"
+  en-US: "Macao, China"
+location.region.mx:
+  zh-CN: "墨西哥"
+  en-US: "Mexico"
+location.region.my:
+  zh-CN: "马来西亚"
+  en-US: "Malaysia"
+location.region.nl:
+  zh-CN: "荷兰"
+  en-US: "Netherlands"
+location.region.no:
+  zh-CN: "挪威"
+  en-US: "Norway"
+location.region.nz:
+  zh-CN: "新西兰"
+  en-US: "New Zealand"
+location.region.ph:
+  zh-CN: "菲律宾"
+  en-US: "Philippines"
+location.region.pl:
+  zh-CN: "波兰"
+  en-US: "Poland"
+location.region.pt:
+  zh-CN: "葡萄牙"
+  en-US: "Portugal"
+location.region.ru:
+  zh-CN: "俄罗斯"
+  en-US: "Russia"
+location.region.se:
+  zh-CN: "瑞典"
+  en-US: "Sweden"
+location.region.sg:
+  zh-CN: "新加坡"
+  en-US: "Singapore"
+location.region.th:
+  zh-CN: "泰国"
+  en-US: "Thailand"
+location.region.tr:
+  zh-CN: "土耳其"
+  en-US: "Turkey"
+location.region.tw:
+  zh-CN: "中国台湾"
+  en-US: "Taiwan, China"
+location.region.us:
+  zh-CN: "美国"
+  en-US: "United States"
+location.region.vn:
+  zh-CN: "越南"
+  en-US: "Vietnam"
+location.region.za:
+  zh-CN: "南非"
+  en-US: "South Africa"
+weekday.monday:
+  zh-CN: "星期一"
+  en-US: "Monday"
+weekday.tuesday:
+  zh-CN: "星期二"
+  en-US: "Tuesday"
+weekday.wednesday:
+  zh-CN: "星期三"
+  en-US: "Wednesday"
+weekday.thursday:
+  zh-CN: "星期四"
+  en-US: "Thursday"
+weekday.friday:
+  zh-CN: "星期五"
+  en-US: "Friday"
+weekday.saturday:
+  zh-CN: "星期六"
+  en-US: "Saturday"
+weekday.sunday:
+  zh-CN: "星期日"
+  en-US: "Sunday"
+system.prompt:
+  zh-CN: "该助手为DeepSeek，由深度求索公司创造。"
+  en-US: "This assistant is DeepSeek, created by DeepSeek."
+
+mobile.open.drawer:
+  zh-CN: "打开导航"
+  en-US: "Open navigation"
+
+history.exported:
+  zh-CN: "已导出到：%{path}"
+  en-US: "Exported to: %{path}"
+
+download:
+  zh-CN: "下载"
+  en-US: "Download"
+
+fullscreen:
+  zh-CN: "全屏"
+  en-US: "Fullscreen"
+
+table.title:
+  zh-CN: "表格"
+  en-US: "Table"
+
+table.exported:
+  zh-CN: "已导出表格到：%{path}"
+  en-US: "Table exported to: %{path}"
+
+table.export.failed:
+  zh-CN: "表格导出失败：%{message}"
+  en-US: "Table export failed: %{message}"

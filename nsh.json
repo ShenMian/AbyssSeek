@@ -1,0 +1,23 @@
+{
+  "name": "AbyssSeek",
+  "id": "ai.abyssseek.native",
+  "version": "0.1.0",
+  "build": 1,
+  "icon": "icon.png",
+  "rust": ".",
+  "root": "App",
+  "theme": "theme.json",
+  "appearance": "system",
+  "android": {
+    "launchScreen": {
+      "background": { "light": "#ffffff", "dark": "#0f0f0f" },
+      "image": "assets/android/launch-screen.png"
+    }
+  },
+  "window": {
+    "title": "AbyssSeek",
+    "defaultSize": { "width": 1200, "height": 800 },
+    "minSize": { "width": 720, "height": 520 },
+    "titleBar": { "style": "hidden" }
+  }
+}

@@ -1,0 +1,282 @@
+name: CD
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cd-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  export-windows:
+    name: Windows Export
+    runs-on: windows-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install nsh
+        uses: native-shell/setup-nsh@v1
+        with:
+          version: "0.11"
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: . -> target
+
+      - name: Package
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('0.0.0-dev.{0}', github.run_number) }}"
+          version="${version#v}"
+          nsh package --target windows --icon icon.png --out build/windows \
+            --app-version "$version" --build "${{ github.run_number }}"
+          cp build/windows/*.zip abyssseek-windows-x86_64.zip
+          ls -la abyssseek-windows-x86_64.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: abyssseek-windows-x86_64
+          path: abyssseek-windows-x86_64.zip
+
+  export-linux:
+    name: Linux Export
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang libclang-dev libgtk-4-dev libwebkitgtk-6.0-dev libasound2-dev pkg-config
+
+      - name: Install nsh
+        uses: native-shell/setup-nsh@v1
+        with:
+          version: "0.11"
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: . -> target
+
+      - name: Package
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('0.0.0-dev.{0}', github.run_number) }}"
+          version="${version#v}"
+          nsh package --target linux --icon icon.png --out build/linux \
+            --app-version "$version" --build "${{ github.run_number }}"
+          cp build/linux/*.tar.gz abyssseek-linux-x86_64.tar.gz
+          ls -la abyssseek-linux-x86_64.tar.gz
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: abyssseek-linux-x86_64
+          path: abyssseek-linux-x86_64.tar.gz
+
+  export-macos:
+    name: macOS Export
+    runs-on: macos-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install nsh
+        uses: native-shell/setup-nsh@v1
+        with:
+          version: "0.11"
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin, x86_64-apple-darwin
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: . -> target
+
+      - name: Package
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('0.0.0-dev.{0}', github.run_number) }}"
+          version="${version#v}"
+          nsh package --target macos --arch universal --sign - --icon icon.png --out build/macos \
+            --app-version "$version" --build "${{ github.run_number }}"
+          COPYFILE_DISABLE=1 tar -czf abyssseek-macos-universal.tar.gz -C build/macos AbyssSeek.app
+          ls -la abyssseek-macos-universal.tar.gz
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: abyssseek-macos-universal
+          path: abyssseek-macos-universal.tar.gz
+
+  export-android:
+    name: Android Export
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang libclang-dev libgtk-4-dev libwebkitgtk-6.0-dev libasound2-dev pkg-config
+
+      - name: Install nsh
+        uses: native-shell/setup-nsh@v1
+        with:
+          version: "0.11"
+          components: android
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: >-
+            platform-tools
+            platforms;android-36
+            build-tools;35.0.1
+            ndk;27.2.12479018
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android, armv7-linux-androideabi
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: . -> target
+
+      - name: Package
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('0.0.0-dev.{0}', github.run_number) }}"
+          version="${version#v}"
+          export ANDROID_NDK_HOME="$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/ndk" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          echo "Using NDK: $ANDROID_NDK_HOME"
+          nsh package --target android --icon icon.png --out build/android \
+            --app-version "$version" --build "${{ github.run_number }}"
+          cp build/android/*.apk abyssseek-android.apk
+          ls -la abyssseek-android.apk
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: abyssseek-android
+          path: abyssseek-android.apk
+
+  release:
+    name: Release
+    needs: [export-windows, export-linux, export-macos, export-android]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify tag matches project version
+        env:
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(python3 -c 'import json; print(json.load(open("nsh.json"))["version"])')
+          if [[ "v$version" != "$TAG" ]]; then
+            echo "tag $TAG does not match nsh.json version $version" >&2
+            exit 1
+          fi
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "tag $TAG does not point to a commit on main" >&2
+            exit 1
+          fi
+
+      - name: Generate release notes
+        uses: orhun/git-cliff-action@v4
+        with:
+          config: cliff.toml
+          args: --current --strip header --offline
+          version: v2.14.2
+        env:
+          OUTPUT: release-notes.md
+
+      - name: Download artifacts
+        uses: actions/download-artifact@v8
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          assets=(
+            abyssseek-windows-x86_64/abyssseek-windows-x86_64.zip
+            abyssseek-linux-x86_64/abyssseek-linux-x86_64.tar.gz
+            abyssseek-macos-universal/abyssseek-macos-universal.tar.gz
+            abyssseek-android/abyssseek-android.apk
+          )
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "$version Release" --notes-file release-notes.md
+            gh release upload "$TAG" "${assets[@]}" --clobber
+          else
+            gh release create "$TAG" "${assets[@]}" \
+              --title "$version Release" --notes-file release-notes.md --verify-tag
+          fi
