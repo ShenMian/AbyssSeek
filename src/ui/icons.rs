@@ -46,6 +46,7 @@ pub enum IconName {
     BrowseWarningOutline16,
     CheckedOutline14,
     GlobeLanguageOutline14,
+    GripVertical16,
     LinkOutline16,
     RightUpOutline14,
     SearchOutline16,
@@ -158,6 +159,9 @@ impl IconName {
             }
             Self::GlobeLanguageOutline14 => {
                 include_str!("../../assets/icons/icon_globe_language_outline_14.svg")
+            }
+            Self::GripVertical16 => {
+                include_str!("../../assets/icons/icon_grip_vertical_16.svg")
             }
             Self::LinkOutline16 => include_str!("../../assets/icons/icon_link_outline_16.svg"),
             Self::RightUpOutline14 => {

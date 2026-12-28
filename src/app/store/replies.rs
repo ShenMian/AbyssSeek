@@ -1,4 +1,6 @@
-use super::{AppStore, FlightRect, ReplyRequest, SendFlight, UploadTask, VoiceInputStatus};
+use super::{
+    AppStore, FlightRect, QueuedMessage, ReplyRequest, SendFlight, UploadTask, VoiceInputStatus,
+};
 use crate::domain::branches::{
     append_branch_in_place, get_visible_messages, replace_assistant_reply,
     select_version_in_place, show_message_path_in_place,
@@ -8,7 +10,7 @@ use crate::domain::types::{
     AssistantMessage, DEFAULT_MODEL, FileAttachment, Message, ReplyStatus, Session,
     UserMessage, create_id, now_ms,
 };
-use crate::storage::db::Draft;
+use crate::storage::db::{Draft, DraftAttachment};
 
 impl AppStore {
     fn create_reply(self) -> AssistantMessage {
@@ -32,6 +34,115 @@ impl AppStore {
         }
     }
 
+    fn extract_ready_draft(
+        self,
+        key: &str,
+    ) -> Option<(String, Vec<DraftAttachment>, Vec<FileAttachment>)> {
+        if !self.draft_ready(key) {
+            return None;
+        }
+        let draft = self.draft_for(key);
+        let text = draft.text.trim().to_owned();
+        let mut files = Vec::new();
+        for attachment in &draft.attachments {
+            let Some(UploadTask::Ready(server_id)) = self.upload_task(&attachment.id) else {
+                return None;
+            };
+            files.push(FileAttachment {
+                id: attachment.id.clone(),
+                server_id: Some(server_id),
+                image_size_checked: attachment.is_image,
+                name: attachment.name.clone(),
+                size: attachment.size,
+                is_image: attachment.is_image,
+                mime_type: attachment.mime_type.clone(),
+            });
+        }
+        if text.is_empty() && files.is_empty() {
+            return None;
+        }
+        Some((text, draft.attachments, files))
+    }
+
+    fn clear_draft(self, key: &str) {
+        self.set_draft(key, Draft::default());
+        self.selections.with(|selections| {
+            selections.insert(key.to_owned(), (0, 0));
+        });
+        self.persist_draft_now(key.to_owned());
+    }
+
+    pub(super) fn dispatch_user_message(
+        self,
+        session_id: &str,
+        text: String,
+        files: Vec<FileAttachment>,
+        source: Option<FlightRect>,
+    ) -> bool {
+        let Some(history) = self.visible_messages_untracked(session_id) else {
+            return false;
+        };
+        let now = now_ms();
+        let flight_text = text.clone();
+        let parent_id = history.last().map(|m| m.id().to_owned());
+        let question = UserMessage {
+            id: create_id(),
+            created_at: now,
+            content: text,
+            files,
+            parent_id: None,
+            selected_child_id: None,
+        };
+        let reply = self.create_reply();
+        let reply_snapshot = reply.clone();
+        let question_snapshot = question.clone();
+        self.update_session(session_id, |session| {
+            append_branch_in_place(
+                session,
+                parent_id.as_deref(),
+                vec![Message::User(question), Message::Assistant(reply)],
+            );
+            session.updated_at = now;
+        });
+        self.bump_branch_revision();
+        self.persist_session_by_id(session_id);
+        let source = source.filter(|_| {
+            !flight_text.is_empty()
+                && crate::ui::theme::motion_allowed()
+                && !crate::ui::theme::is_terminal()
+        });
+        if let Some(from) = source {
+            let token = self.send_flight_counter.with(|counter| {
+                *counter = counter.wrapping_add(1);
+                *counter
+            });
+            self.send_flight_target.set(None);
+            self.send_flight.set(Some(SendFlight {
+                token,
+                session_id: session_id.to_owned(),
+                message_id: question_snapshot.id.clone(),
+                text: flight_text,
+                from,
+            }));
+        } else {
+            self.cancel_send_flight();
+        }
+        self.stream_reply(
+            session_id,
+            reply_snapshot,
+            ReplyRequest {
+                history,
+                question: question_snapshot,
+                prefix: None,
+            },
+        );
+        true
+    }
+
+    pub(super) fn dispatch_queued_message(self, session_id: &str, item: QueuedMessage) -> bool {
+        self.dispatch_user_message(session_id, item.text, item.files, None)
+    }
+
     /// Sends the draft for `key` (empty key = new chat); `source` is the
     /// composer frame the sent bubble flies out of, when known.
     pub fn send_message(self, key: &str, source: Option<FlightRect>) -> bool {
@@ -50,33 +161,13 @@ impl AppStore {
             Some(key.to_owned())
         };
         if let Some(id) = &target_session
-            && self.is_streaming(id) {
-                return false;
-            }
-        if !self.draft_ready(key) {
+            && self.is_streaming(id)
+        {
             return false;
         }
-        let draft = self.draft_for(key);
-        let text = draft.text.trim().to_owned();
-        let flight_text = text.clone();
-        let mut files = Vec::new();
-        for attachment in &draft.attachments {
-            let Some(UploadTask::Ready(server_id)) = self.upload_task(&attachment.id) else {
-                return false;
-            };
-            files.push(FileAttachment {
-                id: attachment.id.clone(),
-                server_id: Some(server_id),
-                image_size_checked: attachment.is_image,
-                name: attachment.name.clone(),
-                size: attachment.size,
-                is_image: attachment.is_image,
-                mime_type: attachment.mime_type.clone(),
-            });
-        }
-        if text.is_empty() && files.is_empty() {
+        let Some((text, _, files)) = self.extract_ready_draft(key) else {
             return false;
-        }
+        };
         self.stop_read_aloud();
         let now = now_ms();
         let session_id = if let Some(id) = target_session {
@@ -91,67 +182,113 @@ impl AppStore {
             self.active_id.set(Some(id.clone()));
             id
         };
-        let Some(history) = self.visible_messages_untracked(&session_id) else {
+        self.clear_draft(key);
+        self.dispatch_user_message(&session_id, text, files, source)
+    }
+
+    /// Enqueues the current draft for `key` to run after the active reply ends.
+    pub fn enqueue_message(self, key: &str) -> bool {
+        if key.is_empty() {
+            return false;
+        }
+        if self.importing_history.with(|busy| *busy) || !self.ready.with(|ready| *ready) {
+            return false;
+        }
+        if self.voice_status.with(|status| *status != VoiceInputStatus::Idle) {
+            return false;
+        }
+        if !self.ensure_api_key() {
+            return false;
+        }
+        if !self.session_allows_new_reply(key) {
+            return false;
+        }
+        let Some((text, attachments, files)) = self.extract_ready_draft(key) else {
             return false;
         };
-        let parent_id = history.last().map(|m| m.id().to_owned());
-        let question = UserMessage {
+        let item = QueuedMessage {
             id: create_id(),
-            created_at: now,
-            content: text,
+            text,
+            attachments,
             files,
-            parent_id: None,
-            selected_child_id: None,
+            created_at: now_ms(),
         };
-        let reply = self.create_reply();
-        let reply_snapshot = reply.clone();
-        let question_snapshot = question.clone();
-        self.update_session(&session_id, |session| {
-            append_branch_in_place(
-                session,
-                parent_id.as_deref(),
-                vec![Message::User(question), Message::Assistant(reply)],
-            );
-            session.updated_at = now;
+        self.queues.update(|queues| {
+            queues.entry(key.to_owned()).or_default().push(item);
         });
-        self.bump_branch_revision();
-        // Clear the sent draft and release its persisted row.
-        self.set_draft(key, Draft::default());
-        self.selections.with(|selections| {
-            selections.insert(key.to_owned(), (0, 0));
+        self.clear_draft(key);
+        true
+    }
+
+    pub fn queue_for(self, session_id: &str) -> Vec<QueuedMessage> {
+        self.queues
+            .with(|queues| queues.get(session_id).cloned().unwrap_or_default())
+    }
+
+    pub(super) fn pop_front_queued_message(self, session_id: &str) -> Option<QueuedMessage> {
+        let mut popped = None;
+        self.queues.update(|queues| {
+            if let Some(items) = queues.get_mut(session_id)
+                && !items.is_empty()
+            {
+                popped = Some(items.remove(0));
+                if items.is_empty() {
+                    queues.remove(session_id);
+                }
+            }
         });
-        self.persist_draft_now(key.to_owned());
-        self.persist_session_by_id(&session_id);
-        let source = source.filter(|_| {
-            !flight_text.is_empty()
-                && crate::ui::theme::motion_allowed()
-                && !crate::ui::theme::is_terminal()
+        popped
+    }
+
+    pub fn remove_queued_message(self, session_id: &str, item_id: &str) -> Option<QueuedMessage> {
+        let mut removed = None;
+        self.queues.update(|queues| {
+            if let Some(items) = queues.get_mut(session_id)
+                && let Some(pos) = items.iter().position(|item| item.id == item_id)
+            {
+                removed = Some(items.remove(pos));
+                if items.is_empty() {
+                    queues.remove(session_id);
+                }
+            }
         });
-        if let Some(from) = source {
-            let token = self.send_flight_counter.with(|counter| {
-                *counter = counter.wrapping_add(1);
-                *counter
-            });
-            self.send_flight_target.set(None);
-            self.send_flight.set(Some(SendFlight {
-                token,
-                session_id: session_id.clone(),
-                message_id: question_snapshot.id.clone(),
-                text: flight_text,
-                from,
-            }));
-        } else {
-            self.cancel_send_flight();
+        removed
+    }
+
+    pub fn move_queued_message(self, session_id: &str, item_id: &str, target_index: usize) {
+        self.queues.update(|queues| {
+            let Some(items) = queues.get_mut(session_id) else {
+                return;
+            };
+            let Some(from) = items.iter().position(|item| item.id == item_id) else {
+                return;
+            };
+            let to = target_index.min(items.len().saturating_sub(1));
+            if from == to {
+                return;
+            }
+            let item = items.remove(from);
+            items.insert(to, item);
+        });
+    }
+
+    pub fn edit_queued_message(self, session_id: &str, item_id: &str) -> bool {
+        let Some(item) = self.remove_queued_message(session_id, item_id) else {
+            return false;
+        };
+        let mut draft = self.draft_for(session_id);
+        if draft.text.trim().is_empty() {
+            draft.text = item.text;
+        } else if !item.text.is_empty() {
+            draft.text = format!("{}\n{}", item.text, draft.text);
         }
-        self.stream_reply(
-            &session_id,
-            reply_snapshot,
-            ReplyRequest {
-                history,
-                question: question_snapshot,
-                prefix: None,
-            },
-        );
+        for attachment in item.attachments {
+            if !draft.attachments.iter().any(|existing| existing.id == attachment.id) {
+                draft.attachments.push(attachment);
+            }
+        }
+        self.set_draft(session_id, draft);
+        self.persist_draft_now(session_id.to_owned());
         true
     }
 

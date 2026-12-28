@@ -23,10 +23,11 @@ use crate::domain::settings::{
 };
 use crate::domain::view::Source;
 use crate::domain::types::{
-    AssistantMessage, Message, ReplyStatus, Session, SessionSummary, UserMessage, create_id, now_ms,
+    AssistantMessage, FileAttachment, Message, ReplyStatus, Session, SessionSummary, UserMessage,
+    create_id, now_ms,
 };
 use crate::platform::audio::{PcmPlayer, RecorderHandle};
-use crate::storage::db::{Draft, StorageHandle};
+use crate::storage::db::{Draft, DraftAttachment, StorageHandle};
 
 mod archive;
 mod files;
@@ -179,6 +180,15 @@ pub struct IncomingFile {
     pub bytes: Vec<u8>,
 }
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct QueuedMessage {
+    pub id: String,
+    pub text: String,
+    pub attachments: Vec<DraftAttachment>,
+    pub files: Vec<FileAttachment>,
+    pub created_at: i64,
+}
+
 #[derive(Clone)]
 struct ReplyRequest {
     history: Vec<Message>,
@@ -200,6 +210,7 @@ pub struct AppStore {
     pub session_loading: Signal<bool>,
     pub session_error: Signal<bool>,
     pub drafts: Signal<Vec<(String, Draft)>>,
+    pub queues: Signal<HashMap<String, Vec<QueuedMessage>>>,
     pub uploads: Signal<Vec<(String, UploadTask)>>,
     pub streaming: Signal<Vec<String>>,
     pub toast: Signal<Option<ToastMessage>>,
@@ -287,6 +298,7 @@ impl AppStore {
             session_loading: signal(false),
             session_error: signal(false),
             drafts: signal(Vec::new()),
+            queues: signal(HashMap::new()),
             uploads: signal(Vec::new()),
             streaming: signal(Vec::new()),
             toast: signal(None),
@@ -720,6 +732,9 @@ impl AppStore {
             });
             self.selections.with(|selections| {
                 selections.remove(&id);
+            });
+            self.queues.update(|queues| {
+                queues.remove(&id);
             });
             if self
                 .pending_focus

@@ -40,6 +40,7 @@ pub fn Composer(props: ComposerProps) -> impl IntoElement {
     let key_for_picker = key.clone();
     let key_for_stop = key.clone();
     let key_for_button = key.clone();
+    let key_for_queue_btn = key.clone();
     let pick_files = move || {
         if store.history_busy() || !store.ensure_api_key() {
             return;
@@ -112,7 +113,9 @@ pub fn Composer(props: ComposerProps) -> impl IntoElement {
                 .on_paste(move |event: &PasteEvent| store.handle_paste(&key_for_paste, event))
                 .paste_behavior(PasteBehavior::Report)
                 .on_submit(move |_: &str| {
-                    if !is_streaming.get_untracked() {
+                    if is_streaming.get_untracked() {
+                        store.enqueue_message(&key_for_submit);
+                    } else {
                         submit_message(store, key_for_submit.clone(), input_ref);
                     }
                 })
@@ -227,16 +230,106 @@ pub fn Composer(props: ComposerProps) -> impl IntoElement {
                     when(
                         move || is_streaming.get(),
                         {
-                            let key = key_for_stop;
+                            let key_stop = key_for_stop;
+                            let key_queue = key_for_queue_btn;
                             move || {
-                                let key = key.clone();
-                                ui::icon_btn()
-                                    .icon(IconName::StopFill16)
-                                    .label(nsh_core::t!("chat.input.stop.button.tooltip", locale = locale.as_str()))
-                                    .tooltip(false)
-                                    .variant(ui::ButtonVariant::Primary)
-                                    .size(ui::ButtonSize::Md)
-                                    .on_press(move || store.stop_reply(&key))
+                                let key_stop = key_stop.clone();
+                                let key_queue = key_queue.clone();
+                                let queue_label = nsh_core::t!(
+                                    "queue.action.queue",
+                                    locale = locale.as_str()
+                                );
+                                view()
+                                    .flex_row()
+                                    .items_center()
+                                    .gap(px(6.0))
+                                    .child(
+                                        button()
+                                            .test_id("composer-queue-button")
+                                            .disabled(move || !can_send.get())
+                                            .disabled_style(|s| s.opacity(0.4))
+                                            .on_press(move || {
+                                                store.enqueue_message(&key_queue);
+                                            })
+                                            .accessibility_label(queue_label.clone())
+                                            .tooltip(ui::tooltip_bubble(
+                                                nsh_core::t!(
+                                                    "queue.action.queue.tooltip",
+                                                    locale = locale.as_str()
+                                                ),
+                                                Placement::Top,
+                                            ))
+                                            .cursor(move || {
+                                                if can_send.get() {
+                                                    Cursor::Pointer
+                                                } else {
+                                                    Cursor::NotAllowed
+                                                }
+                                            })
+                                            .h(px(34.0))
+                                            .px(px(12.0))
+                                            .rounded_full()
+                                            .border_1()
+                                            .border_color(move || {
+                                                if can_send.get() {
+                                                    AdaptiveColor::TRANSPARENT
+                                                } else {
+                                                    border()
+                                                }
+                                            })
+                                            .bg(move || {
+                                                if can_send.get() {
+                                                    control_fill(primary())
+                                                } else {
+                                                    AdaptiveColor::TRANSPARENT
+                                                }
+                                            })
+                                            .items_center()
+                                            .justify_center()
+                                            .hover(move |s| {
+                                                if can_send.get() {
+                                                    s.bg(primary_hover)
+                                                } else {
+                                                    s.bg(ghost_hover)
+                                                }
+                                            })
+                                            .focus_visible(focus_ring)
+                                            .transition_colors()
+                                            .duration(MOTION_INSTANT_MS)
+                                            .ease_bezier(0.4, 0.0, 0.2, 1.0)
+                                            .child(
+                                                text(queue_label)
+                                                    .text_size(px(13.0))
+                                                    .line_height(px(18.0))
+                                                    .font_weight(FontWeight::MEDIUM)
+                                                    .text_color(move || {
+                                                        if can_send.get() {
+                                                            primary_fg()
+                                                        } else {
+                                                            fg()
+                                                        }
+                                                    }),
+                                            ),
+                                    )
+                                    .child(dynamic(move || {
+                                        let key_stop = key_stop.clone();
+                                        let variant = if can_send.get() {
+                                            ui::ButtonVariant::Soft
+                                        } else {
+                                            ui::ButtonVariant::Primary
+                                        };
+                                        ui::icon_btn()
+                                            .icon(IconName::StopFill16)
+                                            .label(nsh_core::t!(
+                                                "chat.input.stop.button.tooltip",
+                                                locale = locale.as_str()
+                                            ))
+                                            .tooltip(false)
+                                            .variant(variant)
+                                            .size(ui::ButtonSize::Md)
+                                            .on_press(move || store.stop_reply(&key_stop))
+                                            .into_element()
+                                    }))
                             }
                         },
                     )
@@ -257,18 +350,22 @@ pub fn Composer(props: ComposerProps) -> impl IntoElement {
         )
 }
 
+async fn measure_flight(input_ref: nsh_core::element::ElementRef) -> Option<FlightRect> {
+    if motion_allowed() && !is_terminal() {
+        input_ref.measure().await.map(|measurement| FlightRect {
+            x: measurement.page.x.0,
+            y: measurement.page.y.0,
+            width: measurement.frame.size.width.0,
+            height: measurement.frame.size.height.0,
+        })
+    } else {
+        None
+    }
+}
+
 fn submit_message(store: AppStore, key: String, input_ref: nsh_core::element::ElementRef) {
     spawn(async move {
-        let source = if motion_allowed() && !is_terminal() {
-            input_ref.measure().await.map(|measurement| FlightRect {
-                x: measurement.page.x.0,
-                y: measurement.page.y.0,
-                width: measurement.frame.size.width.0,
-                height: measurement.frame.size.height.0,
-            })
-        } else {
-            None
-        };
+        let source = measure_flight(input_ref).await;
         store.send_message(&key, source);
     });
 }

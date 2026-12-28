@@ -2,6 +2,7 @@ pub mod chat;
 pub mod composer;
 pub mod history_search;
 pub mod messages;
+pub mod queue_tray;
 pub mod scroll_nav;
 pub mod search;
 pub mod send_flight;

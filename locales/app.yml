@@ -2229,3 +2229,43 @@ table.exported:
 table.export.failed:
   zh-CN: "表格导出失败：%{message}"
   en-US: "Table export failed: %{message}"
+
+queue.title:
+  zh-CN: "排队中"
+  en-US: "Queued"
+
+queue.mock.badge:
+  zh-CN: "Mock"
+  en-US: "Mock"
+
+queue.clear:
+  zh-CN: "清空"
+  en-US: "Clear"
+
+queue.collapse:
+  zh-CN: "收起队列"
+  en-US: "Collapse queue"
+
+queue.expand:
+  zh-CN: "展开队列"
+  en-US: "Expand queue"
+
+queue.action.queue:
+  zh-CN: "排队"
+  en-US: "Queue"
+
+queue.action.queue.tooltip:
+  zh-CN: "排队 (Enter)"
+  en-US: "Queue (Enter)"
+
+queue.edit:
+  zh-CN: "编辑并移出队列"
+  en-US: "Edit and remove from queue"
+
+queue.remove:
+  zh-CN: "移出队列"
+  en-US: "Remove from queue"
+
+queue.drag:
+  zh-CN: "拖动调整顺序"
+  en-US: "Drag to reorder"

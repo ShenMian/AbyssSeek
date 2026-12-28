@@ -352,6 +352,7 @@ impl AppStore {
             self.pending_focus.set(None);
             self.message_focus.set(None);
             self.drafts.set(Vec::new());
+            self.queues.set(HashMap::new());
             self.uploads.set(Vec::new());
             self.previews.set(HashMap::new());
             self.preview_failed.set(HashSet::new());

@@ -4,6 +4,7 @@ use crate::app::layout::is_mobile;
 use crate::app::store::AppStore;
 use crate::features::composer::composer;
 use crate::features::messages::message_list;
+use crate::features::queue_tray::queue_tray;
 use crate::ui;
 use crate::ui::theme::*;
 
@@ -137,7 +138,12 @@ pub fn session_view(store: AppStore, session_id: String, window_width: Signal<f3
                     .flex_col()
                     .pt(px(6.0))
                     .pb(px(8.0))
-                    .child(composer().session_key(SharedString::from(session_id)).home(false)),
+                    .child(queue_tray(store, session_id.clone()))
+                    .child(
+                        composer()
+                            .session_key(SharedString::from(session_id))
+                            .home(false),
+                    ),
             ),
         )
 }

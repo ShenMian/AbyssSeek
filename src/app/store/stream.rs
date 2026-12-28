@@ -199,6 +199,17 @@ impl AppStore {
         });
         self.streaming.update(|ids| ids.retain(|id| id != session_id));
         self.persist_session_by_id(session_id);
+
+        // Auto-dequeue ONLY when the current reply finished normally.
+        // Manual Stop or Error pauses the queue and preserves pending items.
+        if final_status == ReplyStatus::Done
+            && !self.importing_history.with(|busy| *busy)
+            && !self.history_deleting.with(|busy| *busy)
+            && self.session_allows_new_reply(session_id)
+            && let Some(next) = self.pop_front_queued_message(session_id)
+        {
+            self.dispatch_queued_message(session_id, next);
+        }
     }
 
     async fn run_stream_attempt(
