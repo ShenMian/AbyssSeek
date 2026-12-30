@@ -464,6 +464,9 @@ session.item.menu.auto_rename.option:
 session.auto_rename.loading:
   zh-CN: "正在生成标题..."
   en-US: "Generating title..."
+session.streaming.indicator:
+  zh-CN: "正在回答..."
+  en-US: "Generating reply..."
 session.auto_rename.failed:
   zh-CN: "自动重命名失败，请稍后再试"
   en-US: "Auto rename failed. Please try again."

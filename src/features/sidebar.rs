@@ -430,6 +430,83 @@ fn sidebar_row(store: AppStore, at: Position, rows: Memo<Vec<SidebarRow>>) -> im
     )
 }
 
+const STREAMING_DOT_STEP_MS: u64 = 170;
+const STREAMING_DOT_OPACITIES: [f32; 4] = [1.0, 0.58, 0.28, 0.14];
+
+fn streaming_indicator(store: AppStore) -> impl IntoElement {
+    let label = nsh_core::t!(
+        "session.streaming.indicator",
+        locale = store.locale().as_str()
+    );
+    let step = signal(0usize);
+    if motion_allowed() {
+        set_interval(Duration::from_millis(STREAMING_DOT_STEP_MS), move || {
+            step.update(|current| *current = (*current + 1) % 4);
+        });
+    }
+    if is_terminal() {
+        const FRAMES: [&str; 4] = ["▘", "▝", "▗", "▖"];
+        return view()
+            .test_id("session-streaming-indicator")
+            .size(px(28.0))
+            .items_center()
+            .justify_center()
+            .flex_shrink_0()
+            .label(label)
+            .child(
+                text(move || FRAMES[step.get() % 4])
+                    .text_size(px(14.0))
+                    .line_height(px(16.0))
+                    .text_color(fg),
+            )
+            .into_element();
+    }
+    let dot = |phase: usize| {
+        let mut el = view()
+            .size(px(4.5))
+            .rounded_full()
+            .bg(fg)
+            .opacity(move || {
+                let age = (step.get() + 4 - phase) % 4;
+                STREAMING_DOT_OPACITIES[age]
+            });
+        if motion_allowed() {
+            el = el
+                .transition_opacity()
+                .duration(STREAMING_DOT_STEP_MS as f32)
+                .ease_bezier(0.4, 0.0, 0.2, 1.0);
+        }
+        el
+    };
+    view()
+        .test_id("session-streaming-indicator")
+        .size(px(28.0))
+        .items_center()
+        .justify_center()
+        .flex_shrink_0()
+        .label(label)
+        .child(
+            view()
+                .flex_col()
+                .gap(px(2.0))
+                .child(
+                    view()
+                        .flex_row()
+                        .gap(px(2.0))
+                        .child(dot(0))
+                        .child(dot(1)),
+                )
+                .child(
+                    view()
+                        .flex_row()
+                        .gap(px(2.0))
+                        .child(dot(3))
+                        .child(dot(2)),
+                ),
+        )
+        .into_element()
+}
+
 fn session_row(store: AppStore, at: Position, rows: Memo<Vec<SidebarRow>>) -> impl IntoElement {
     let row = computed(move || rows.with(|rows| rows.get(at.index()).cloned()));
     let gap_after = computed(move || {
@@ -472,6 +549,20 @@ fn session_row(store: AppStore, at: Position, rows: Memo<Vec<SidebarRow>>) -> im
     let auto_renaming = computed(move || {
         let id = id.get();
         store.is_auto_renaming(&id)
+    });
+    let streaming = computed(move || {
+        let id = id.get();
+        store.is_streaming(&id)
+    });
+    let show_streaming = computed(move || {
+        streaming.get() && !auto_renaming.get() && (is_mobile() || (!hovered.get() && !menu_open.get()))
+    });
+    let show_menu = computed(move || {
+        !auto_renaming.get()
+            && (hovered.get()
+                || menu_open.get()
+                || is_mobile()
+                || (show_action.get() && !streaming.get()))
     });
     view()
         .flex_col()
@@ -569,8 +660,11 @@ fn session_row(store: AppStore, at: Position, rows: Memo<Vec<SidebarRow>>) -> im
                                 locale = store.locale().as_str()
                             ))
                             .child(ui::spinner_small())
-                    }).otherwise(move || {
-                        when(move || show_action.get(), move || {
+                    }))
+                    .child(when(move || show_streaming.get(), move || {
+                        streaming_indicator(store)
+                    }))
+                    .child(when(move || show_menu.get(), move || {
                         menu()
                             .open(move || Some(menu_open.get()))
                             .on_open_change(move |e: &MenuEvent| {
@@ -661,7 +755,6 @@ fn session_row(store: AppStore, at: Position, rows: Memo<Vec<SidebarRow>>) -> im
                                     }
                                 })
                             })
-                    })
                     }))
             }),
         )
