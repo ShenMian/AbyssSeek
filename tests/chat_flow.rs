@@ -3,9 +3,9 @@ mod support;
 use std::{
     sync::{
         Arc,
-        atomic::{AtomicUsize, Ordering},
+        atomic::{AtomicBool, AtomicUsize, Ordering},
     },
-    time::{Duration, Instant},
+    time::Duration,
 };
 
 use nsh_core::{
@@ -503,6 +503,8 @@ fn thinking_preview_auto_scrolls_and_collapses_when_answer_starts() -> Result<()
 fn thinking_collapse_keeps_the_visible_position() -> Result<(), String> {
     let posts = Arc::new(AtomicUsize::new(0));
     let posts_for_handler = posts.clone();
+    let release = Arc::new(AtomicBool::new(false));
+    let release_for_handler = release.clone();
     let server = MockServer::start(move |request, _| {
         if request.method == "GET" && request.path == "/models" {
             return MockReply::json(serde_json::json!({ "data": [] }));
@@ -523,7 +525,7 @@ fn thinking_collapse_keeps_the_visible_position() -> Result<(), String> {
                 .map(|line| format!("REASONLINE{line}"))
                 .collect::<Vec<_>>()
                 .join("\n");
-            let events = vec![
+            let before = vec![
                 (
                     0,
                     sse_event(
@@ -563,8 +565,10 @@ fn thinking_collapse_keeps_the_visible_position() -> Result<(), String> {
                         serde_json::json!({ "type": "content_block_stop", "index": 0 }),
                     ),
                 ),
+            ];
+            let after = vec![
                 (
-                    2_000,
+                    0,
                     sse_event(
                         "content_block_start",
                         serde_json::json!({
@@ -607,7 +611,17 @@ fn thinking_collapse_keeps_the_visible_position() -> Result<(), String> {
                     sse_event("message_stop", serde_json::json!({ "type": "message_stop" })),
                 ),
             ];
-            return MockReply::sse_chunks(events);
+            return MockReply::SseGated {
+                before: before
+                    .into_iter()
+                    .map(|(delay_ms, data)| support::SseChunk { delay_ms, data })
+                    .collect(),
+                after: after
+                    .into_iter()
+                    .map(|(delay_ms, data)| support::SseChunk { delay_ms, data })
+                    .collect(),
+                gate: release_for_handler.clone(),
+            };
         }
         MockReply::status_json(404, serde_json::json!({}))
     });
@@ -625,10 +639,7 @@ fn thinking_collapse_keeps_the_visible_position() -> Result<(), String> {
     app.type_text("id:composer-input", "Think please")?;
     app.press("label:Send")?;
     wait_text(&mut app, "REASONLINE12", FIVE_SECONDS)?;
-    let started = Instant::now();
-    app.wait_until("streaming follow settles", FIVE_SECONDS, move |_| {
-        started.elapsed() >= Duration::from_millis(900)
-    })?;
+    app.wait(Duration::from_millis(900))?;
     let position = |nodes: &[LayoutNode], needle: &str| {
         nodes
             .iter()
@@ -647,6 +658,7 @@ fn thinking_collapse_keeps_the_visible_position() -> Result<(), String> {
     let before = app.screen().layout_nodes();
     let toggle_before = position(&before, "thinking-toggle");
     let history_before = position(&before, "HISTORYTAIL");
+    release.store(true, Ordering::SeqCst);
 
     wait_text(&mut app, "Visible answer", FIVE_SECONDS)?;
     app.wait_until("thinking collapses when answer starts", FIVE_SECONDS, |screen| {

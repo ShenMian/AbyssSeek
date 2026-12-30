@@ -49,6 +49,11 @@ pub enum MockReply {
     Sse {
         chunks: Vec<SseChunk>,
     },
+    SseGated {
+        before: Vec<SseChunk>,
+        after: Vec<SseChunk>,
+        gate: Arc<AtomicBool>,
+    },
     Empty {
         status: u16,
     },
@@ -273,24 +278,21 @@ fn write_reply(stream: &mut TcpStream, reply: MockReply) -> std::io::Result<()> 
             stream.write_all(body.as_bytes())?;
         }
         MockReply::Sse { chunks } => {
-            write!(
-                stream,
-                "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream; charset=utf-8\r\nCache-Control: no-cache\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n"
-            )?;
-            stream.flush()?;
-            for chunk in chunks {
-                if chunk.delay_ms > 0 {
-                    thread::sleep(Duration::from_millis(chunk.delay_ms));
-                }
-                let bytes = chunk.data.as_bytes();
-                if bytes.is_empty() {
-                    continue;
-                }
-                write!(stream, "{:x}\r\n", bytes.len())?;
-                stream.write_all(bytes)?;
-                stream.write_all(b"\r\n")?;
-                stream.flush()?;
+            write_sse_header(stream)?;
+            write_sse_chunks(stream, chunks)?;
+            stream.write_all(b"0\r\n\r\n")?;
+        }
+        MockReply::SseGated {
+            before,
+            after,
+            gate,
+        } => {
+            write_sse_header(stream)?;
+            write_sse_chunks(stream, before)?;
+            while !gate.load(Ordering::SeqCst) {
+                thread::sleep(Duration::from_millis(5));
             }
+            write_sse_chunks(stream, after)?;
             stream.write_all(b"0\r\n\r\n")?;
         }
         MockReply::Empty { status } => {
@@ -303,6 +305,31 @@ fn write_reply(stream: &mut TcpStream, reply: MockReply) -> std::io::Result<()> 
         }
     }
     stream.flush()
+}
+
+fn write_sse_header(stream: &mut TcpStream) -> std::io::Result<()> {
+    write!(
+        stream,
+        "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream; charset=utf-8\r\nCache-Control: no-cache\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n"
+    )?;
+    stream.flush()
+}
+
+fn write_sse_chunks(stream: &mut TcpStream, chunks: Vec<SseChunk>) -> std::io::Result<()> {
+    for chunk in chunks {
+        if chunk.delay_ms > 0 {
+            thread::sleep(Duration::from_millis(chunk.delay_ms));
+        }
+        let bytes = chunk.data.as_bytes();
+        if bytes.is_empty() {
+            continue;
+        }
+        write!(stream, "{:x}\r\n", bytes.len())?;
+        stream.write_all(bytes)?;
+        stream.write_all(b"\r\n")?;
+        stream.flush()?;
+    }
+    Ok(())
 }
 
 pub fn sse_event(event: &str, data: serde_json::Value) -> String {
